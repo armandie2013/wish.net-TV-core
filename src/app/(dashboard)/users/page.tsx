@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { Users, Pencil, Pause, Play, RotateCcw, Trash2 } from "lucide-react";
+import "./users-list.css";
 import { requireAdminPageAccess } from "@/lib/auth-guards";
 import { getAllUsers } from "@/services/user.service";
 import { isProtectedAdminEmail } from "@/services/auth.service";
@@ -7,8 +10,6 @@ import {
   AlertBox,
   CodeBadge,
   DashboardFooterNote,
-  DashboardHeader,
-  DashboardPanel,
   DashboardSection,
   EmptyTableRow,
   KpiCard,
@@ -117,17 +118,26 @@ export default async function UsersPage({
 
   return (
     <DashboardSection>
-      <DashboardPanel>
-        <DashboardHeader
-          eyebrow="Administración"
-          title="Usuarios"
-          description="Administrá cuentas, roles, estados, planes y restablecimiento de contraseñas."
-          actionHref="/users/new"
-          actionLabel="Nuevo usuario"
-        />
+      <div className="tv-users-list flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-1 pb-4 pt-1">
+        <header className="flex shrink-0 flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-white 2xl:text-xl">
+              Usuarios
+            </h1>
+            <p className="mt-0.5 max-w-3xl text-[11px] leading-snug text-slate-500 dark:text-slate-400 2xl:text-[12px]">
+              Administrá cuentas, roles, estados y planes.
+            </p>
+          </div>
+          <Link
+            href="/users/new"
+            className="tv-primary inline-flex h-8 items-center justify-center rounded-lg border border-transparent px-3 text-[11px] font-medium transition 2xl:h-9 2xl:px-4 2xl:text-[12px]"
+          >
+            Nuevo usuario
+          </Link>
+        </header>
 
         {(error || success) && (
-          <div className="space-y-2 px-3 pt-3">
+          <div className="shrink-0 space-y-2">
             {error && (
               <AlertBox tone="red">
                 {error === "datos-invalidos"
@@ -174,7 +184,7 @@ export default async function UsersPage({
           </div>
         )}
 
-        <div className="grid grid-cols-2 gap-2 px-3 py-3 md:grid-cols-3 xl:grid-cols-5">
+        <div className="tv-users-kpis grid shrink-0 grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
           <KpiCard
             title="Total"
             value={users.length}
@@ -189,29 +199,34 @@ export default async function UsersPage({
           />
 
           <KpiCard
-            title="Suspend."
+            title="Suspendidos"
             value={suspendedUsers}
             desc="Acceso bloqueado"
-            tone={suspendedUsers > 0 ? "red" : "green"}
+            tone={suspendedUsers > 0 ? "red" : "neutral"}
           />
 
           <KpiCard
             title="Clientes"
             value={clientUsers}
             desc="Usuarios de TV"
-            tone="cyan"
+            tone="neutral"
           />
 
           <KpiCard
             title="Protegidos"
             value={protectedUsers}
             desc="Admins críticos"
-            tone={protectedUsers > 0 ? "violet" : "neutral"}
+            tone="neutral"
           />
         </div>
 
-        <div className="px-3 pb-3">
-          <TableShell minWidth="min-w-[1180px]">
+        <section className="tv-surface tv-users-table-card shrink-0 overflow-hidden rounded-2xl border">
+          <h2 className="tv-users-card-heading flex items-center gap-2 text-sm font-semibold tracking-tight text-slate-900 dark:text-white 2xl:text-base">
+            <Users className="h-4 w-4 shrink-0 text-[#34798b] dark:text-[#a2d1d7]" aria-hidden="true" />
+            Usuarios registrados
+          </h2>
+          <div className="tv-users-card-content">
+          <TableShell minWidth="min-w-[1280px]" maxHeight="max-h-[calc(100dvh-320px)]">
             <TableHead>
               <tr>
                 <th className="w-[260px] px-3 py-2 text-left font-medium">
@@ -246,7 +261,7 @@ export default async function UsersPage({
                   Creado
                 </th>
 
-                <th className="w-[250px] px-3 py-2 text-center font-medium">
+                <th className="w-[336px] px-3 py-2 text-center font-medium">
                   Acciones
                 </th>
               </tr>
@@ -342,9 +357,9 @@ export default async function UsersPage({
                       </td>
 
                       <td className="px-3 py-2">
-                        <div className="flex items-center justify-center gap-1">
-                          <ActionLink href={`/users/${user._id}/edit`}>
-                            Edit.
+                        <div className="tv-users-row-actions flex items-center justify-center gap-1">
+                          <ActionLink href={`/users/${user._id}/edit`} tone="cyan" className="tv-users-action tv-users-edit">
+                            <Pencil aria-hidden="true" /> Editar
                           </ActionLink>
 
                           <form
@@ -354,9 +369,11 @@ export default async function UsersPage({
                             <ActionButton
                               type="submit"
                               disabled={!toggleAllowed}
-                              tone={isActive ? "red" : "green"}
+                              tone={isActive ? "amber" : "green"}
+                              className="tv-users-action"
                             >
-                              {isActive ? "Susp." : "Act."}
+                              {isActive ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+                              {isActive ? "Suspender" : "Activar"}
                             </ActionButton>
                           </form>
 
@@ -367,9 +384,10 @@ export default async function UsersPage({
                             <ActionButton
                               type="submit"
                               disabled={!resetAllowed}
-                              tone="amber"
+                              tone="neutral"
+                              className="tv-users-action tv-users-reset"
                             >
-                              Reset
+                              <RotateCcw aria-hidden="true" /> Reset
                             </ActionButton>
                           </form>
 
@@ -381,8 +399,9 @@ export default async function UsersPage({
                               type="submit"
                               disabled={!deleteAllowed}
                               tone="red"
+                              className="tv-users-action"
                             >
-                              Borrar
+                              <Trash2 aria-hidden="true" /> Borrar
                             </ActionButton>
                           </form>
                         </div>
@@ -399,8 +418,9 @@ export default async function UsersPage({
             contraseña solo puede ser restablecida por otro administrador
             protegido.
           </DashboardFooterNote>
-        </div>
-      </DashboardPanel>
+          </div>
+        </section>
+      </div>
     </DashboardSection>
   );
 }

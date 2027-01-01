@@ -1,3 +1,4 @@
+import { Pencil, Pause, Play, Trash2 } from "lucide-react";
 import { requireAdminPageAccess } from "@/lib/auth-guards";
 import { getAllChannels } from "@/services/channel.service";
 import {
@@ -7,6 +8,7 @@ import {
   CodeBadge,
   DashboardHeader,
   DashboardPanel,
+  DashboardListCard,
   DashboardSection,
   EmptyTableRow,
   KpiCard,
@@ -82,7 +84,7 @@ export default async function ChannelsPage({
         />
 
         {(error || success) && (
-          <div className="space-y-2 px-3 pt-3">
+          <div className="shrink-0 space-y-2">
             {error && <AlertBox tone="red">{error}</AlertBox>}
 
             {success === "channel-created" && (
@@ -106,7 +108,7 @@ export default async function ChannelsPage({
           </div>
         )}
 
-        <div className="grid grid-cols-2 gap-2 px-3 py-3 md:grid-cols-4">
+        <div className="grid grid-cols-2 shrink-0 gap-4 md:grid-cols-4">
           <KpiCard
             title="Total"
             value={totalChannels}
@@ -124,19 +126,19 @@ export default async function ChannelsPage({
             title="Suspend."
             value={suspendedChannels}
             desc="Bloqueados"
-            tone={suspendedChannels > 0 ? "red" : "green"}
+            tone={suspendedChannels > 0 ? "red" : "neutral"}
           />
 
           <KpiCard
             title="Categoría"
             value={withCategory}
             desc="Con categoría"
-            tone="cyan"
+            tone="neutral"
           />
         </div>
 
-        <div className="px-3 pb-3">
-          <TableShell minWidth="min-w-[940px]">
+        <DashboardListCard title="Canales registrados" kind="channels">
+          <TableShell minWidth="min-w-[1000px]">
             <TableHead>
               <tr>
                 <th className="w-[64px] px-2 py-2 text-center font-medium">
@@ -157,7 +159,7 @@ export default async function ChannelsPage({
                   Estado
                 </th>
 
-                <th className="w-[210px] px-2 py-2 text-center font-medium">
+                <th className="w-[270px] px-2 py-2 text-center font-medium">
                   Acciones
                 </th>
               </tr>
@@ -220,9 +222,9 @@ export default async function ChannelsPage({
                       </td>
 
                       <td className="px-2 py-2">
-                        <div className="flex items-center justify-center gap-1">
+                        <div className="tv-list-row-actions flex items-center justify-center gap-1">
                           <ActionLink href={`/canales/${channel._id}/edit`}>
-                            Edit.
+                            <Pencil aria-hidden="true" /> Editar
                           </ActionLink>
 
                           <form
@@ -231,9 +233,10 @@ export default async function ChannelsPage({
                           >
                             <ActionButton
                               type="submit"
-                              tone={isActive ? "red" : "green"}
+                              tone={isActive ? "amber" : "green"}
                             >
-                              {isActive ? "Susp." : "Act."}
+                              {isActive ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+                              {isActive ? "Suspender" : "Activar"}
                             </ActionButton>
                           </form>
 
@@ -242,7 +245,7 @@ export default async function ChannelsPage({
                             method="POST"
                           >
                             <ActionButton type="submit" tone="red">
-                              Borrar
+                              <Trash2 aria-hidden="true" /> Borrar
                             </ActionButton>
                           </form>
                         </div>
@@ -253,7 +256,7 @@ export default async function ChannelsPage({
               )}
             </TableBody>
           </TableShell>
-        </div>
+        </DashboardListCard>
       </DashboardPanel>
     </DashboardSection>
   );

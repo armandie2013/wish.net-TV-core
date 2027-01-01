@@ -70,15 +70,15 @@ export default async function NewUserPage({
         />
 
         {error ? (
-          <div className="px-3 pt-3">
+          <div className="shrink-0">
             <AlertBox tone="red">{error}</AlertBox>
           </div>
         ) : null}
 
-        <form action="/api/users" method="POST" className="space-y-3 p-3">
+        <form action="/api/users" method="POST" className="shrink-0 space-y-4">
           <FormGrid>
             <FormCard title="Datos del usuario">
-              <div className="grid gap-3 md:grid-cols-2">
+              <div className="grid gap-4 md:grid-cols-2">
                 <FormField
                   label="Nombre"
                   name="nombre"
@@ -97,7 +97,7 @@ export default async function NewUserPage({
                   helper="Se usará para iniciar sesión."
                 />
 
-                <div className="md:col-span-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-[11px] leading-snug text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+                <div className="tv-form-notice md:col-span-2 rounded-lg border px-3 py-2 text-[11px] leading-snug">
                   La contraseña temporal se genera automáticamente al crear el
                   usuario. El sistema la mostrará una sola vez en el listado de
                   usuarios.
@@ -106,7 +106,7 @@ export default async function NewUserPage({
             </FormCard>
 
             <FormCard title="Acceso y seguridad">
-              <div className="grid gap-3 md:grid-cols-2">
+              <div className="grid gap-4 md:grid-cols-2">
                 <FormSelect
                   label="Rol"
                   name="rol"
@@ -160,7 +160,7 @@ export default async function NewUserPage({
           </FormGrid>
 
           <FormCard title="Asignación IPTV">
-            <div className="grid gap-3 md:grid-cols-2">
+            <div className="grid gap-4 md:grid-cols-2">
               <FormSelect
                 label="Plan"
                 name="planId"

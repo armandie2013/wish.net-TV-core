@@ -1,283 +1,12 @@
-// "use client";
-
-// import Link from "next/link";
-// import { usePathname } from "next/navigation";
-// import { useState } from "react";
-// import {
-//   LayoutDashboard,
-//   Users,
-//   Layers3,
-//   Radio,
-//   FileText,
-//   Settings,
-//   ChevronDown,
-// } from "lucide-react";
-
-// type NavChild = {
-//   label: string;
-//   href: string;
-//   icon: React.ComponentType<{ className?: string }>;
-// };
-
-// type NavGroup = {
-//   label: string;
-//   items: NavChild[];
-// };
-
-// export const navGroups: NavGroup[] = [
-//   {
-//     label: "General",
-//     items: [{ label: "Dashboard", href: "/dashboard", icon: LayoutDashboard }],
-//   },
-//   {
-//     label: "Administración",
-//     items: [
-//       { label: "Usuarios", href: "/users", icon: Users },
-//       { label: "Planes", href: "/planes", icon: Layers3 },
-//     ],
-//   },
-//   {
-//     label: "IPTV",
-//     items: [{ label: "Canales", href: "/canales", icon: Radio }],
-//   },
-//   {
-//     label: "Sistema",
-//     items: [{ label: "Logs", href: "/logs", icon: FileText }],
-//   },
-// ];
-
-// export const configItems: NavChild[] = [
-//   { label: "Fuentes M3U", href: "/configuracion/m3u-sources", icon: Settings },
-//   { label: "General", href: "/configuracion/general", icon: Settings },
-//   { label: "Streaming", href: "/configuracion/streaming", icon: Settings },
-//   { label: "Localidades", href: "/configuracion/localidades", icon: Settings },
-//   { label: "Acceso IPTV", href: "/configuracion/acceso-iptv", icon: Settings },
-// ];
-
-// export function isActivePath(pathname: string, href: string) {
-//   if (href === "/dashboard") return pathname === "/dashboard";
-//   return pathname === href || pathname.startsWith(`${href}/`);
-// }
-
-// function groupHasActive(pathname: string, items: NavChild[]) {
-//   return items.some((item) => isActivePath(pathname, item.href));
-// }
-
-// type SidebarContentProps = {
-//   onNavigate?: () => void;
-//   appName: string;
-// };
-
-// export function DashboardSidebarContent({
-//   onNavigate,
-//   appName,
-// }: SidebarContentProps) {
-//   const pathname = usePathname();
-
-//   const [configOpen, setConfigOpen] = useState(
-//     pathname.startsWith("/configuracion")
-//   );
-
-//   const configActive = groupHasActive(pathname, configItems);
-
-//   return (
-//     <div className="flex h-full min-h-0 flex-col">
-//       <div className="shrink-0 border-b border-slate-300 px-4 py-4 dark:border-slate-800">
-//         <div
-//           className="inline-flex max-w-full items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-blue-800 dark:border-cyan-900 dark:bg-cyan-950 dark:text-cyan-300"
-//           title={appName}
-//         >
-//           <span className="truncate">{appName}</span>
-//         </div>
-
-//         <h1 className="mt-3 text-base font-bold tracking-tight text-slate-900 dark:text-white">
-//           Panel administrativo
-//         </h1>
-
-//         <p className="mt-1 text-[12px] text-slate-600 dark:text-slate-400">
-//           Gestión central del sistema IPTV
-//         </p>
-//       </div>
-
-//       <nav className="min-h-0 flex-1 overflow-y-auto px-3 py-4 sidebar-scroll">
-//         <div className="space-y-4">
-//           {navGroups.map((group) => {
-//             const activeGroup = groupHasActive(pathname, group.items);
-
-//             return (
-//               <div key={group.label}>
-//                 <div className="mb-1.5 flex items-center justify-between px-2">
-//                   <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500 dark:text-slate-500">
-//                     {group.label}
-//                   </span>
-
-//                   <ChevronDown
-//                     className={[
-//                       "h-3.5 w-3.5 transition",
-//                       activeGroup
-//                         ? "text-blue-600 dark:text-cyan-400"
-//                         : "text-slate-400 dark:text-slate-600",
-//                     ].join(" ")}
-//                   />
-//                 </div>
-
-//                 <div className="space-y-1">
-//                   {group.items.map((item) => {
-//                     const active = isActivePath(pathname, item.href);
-//                     const Icon = item.icon;
-
-//                     return (
-//                       <Link
-//                         key={item.label}
-//                         href={item.href}
-//                         onClick={onNavigate}
-//                         className={[
-//                           "group flex items-center rounded-xl border px-3 py-2 text-[13px] font-medium transition",
-//                           active
-//                             ? "border-blue-200 bg-blue-50 text-blue-800 shadow-sm dark:border-cyan-900/60 dark:bg-cyan-950/40 dark:text-cyan-300"
-//                             : "border-transparent text-slate-800 hover:border-slate-300 hover:bg-slate-200/70 hover:text-slate-900 dark:text-slate-300 dark:hover:border-slate-800 dark:hover:bg-slate-800/80 dark:hover:text-white",
-//                         ].join(" ")}
-//                       >
-//                         <Icon
-//                           className={[
-//                             "mr-3 h-4 w-4 shrink-0 transition",
-//                             active
-//                               ? "text-blue-600 dark:text-cyan-400"
-//                               : "text-slate-500 group-hover:text-blue-600 dark:text-slate-500 dark:group-hover:text-cyan-400",
-//                           ].join(" ")}
-//                         />
-
-//                         <span className="truncate">{item.label}</span>
-//                       </Link>
-//                     );
-//                   })}
-//                 </div>
-//               </div>
-//             );
-//           })}
-
-//           <div>
-//             <div className="mb-1.5 flex items-center justify-between px-2">
-//               <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500 dark:text-slate-500">
-//                 Configuración
-//               </span>
-
-//               <button
-//                 type="button"
-//                 onClick={() => setConfigOpen((prev) => !prev)}
-//                 className="rounded-lg p-1 text-slate-500 hover:bg-slate-200 hover:text-blue-600 dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-cyan-400"
-//                 aria-label="Abrir o cerrar configuración"
-//               >
-//                 <ChevronDown
-//                   className={[
-//                     "h-3.5 w-3.5 transition",
-//                     configOpen ? "rotate-180" : "",
-//                     configActive
-//                       ? "text-blue-600 dark:text-cyan-400"
-//                       : "text-slate-400 dark:text-slate-600",
-//                   ].join(" ")}
-//                 />
-//               </button>
-//             </div>
-
-//             <div className="space-y-1">
-//               <button
-//                 type="button"
-//                 onClick={() => setConfigOpen((prev) => !prev)}
-//                 className={[
-//                   "group flex w-full items-center rounded-xl border px-3 py-2 text-left text-[13px] font-medium transition",
-//                   configActive
-//                     ? "border-blue-200 bg-blue-50 text-blue-800 shadow-sm dark:border-cyan-900/60 dark:bg-cyan-950/40 dark:text-cyan-300"
-//                     : "border-transparent text-slate-800 hover:border-slate-300 hover:bg-slate-200/70 hover:text-slate-900 dark:text-slate-300 dark:hover:border-slate-800 dark:hover:bg-slate-800/80 dark:hover:text-white",
-//                 ].join(" ")}
-//               >
-//                 <Settings
-//                   className={[
-//                     "mr-3 h-4 w-4 shrink-0",
-//                     configActive
-//                       ? "text-blue-600 dark:text-cyan-400"
-//                       : "text-slate-500 group-hover:text-blue-600 dark:text-slate-500 dark:group-hover:text-cyan-400",
-//                   ].join(" ")}
-//                 />
-
-//                 <span className="truncate">Configuración</span>
-//               </button>
-
-//               {configOpen && (
-//                 <div className="ml-4 space-y-1 border-l border-slate-300 pl-3 dark:border-slate-800">
-//                   {configItems.map((item) => {
-//                     const active = isActivePath(pathname, item.href);
-//                     const Icon = item.icon;
-
-//                     return (
-//                       <Link
-//                         key={item.href}
-//                         href={item.href}
-//                         onClick={onNavigate}
-//                         className={[
-//                           "group flex items-center rounded-lg border px-2.5 py-1.5 text-[12px] transition",
-//                           active
-//                             ? "border-blue-200 bg-blue-50 text-blue-800 shadow-sm dark:border-cyan-900/60 dark:bg-cyan-950/40 dark:text-cyan-300"
-//                             : "border-transparent text-slate-700 hover:border-slate-300 hover:bg-slate-200/70 hover:text-slate-900 dark:text-slate-400 dark:hover:border-slate-800 dark:hover:bg-slate-800/80 dark:hover:text-white",
-//                         ].join(" ")}
-//                       >
-//                         <Icon
-//                           className={[
-//                             "mr-2 h-3.5 w-3.5 shrink-0",
-//                             active
-//                               ? "text-blue-600 dark:text-cyan-400"
-//                               : "text-slate-500 group-hover:text-blue-600 dark:text-slate-500 dark:group-hover:text-cyan-400",
-//                           ].join(" ")}
-//                         />
-
-//                         <span className="truncate">{item.label}</span>
-//                       </Link>
-//                     );
-//                   })}
-//                 </div>
-//               )}
-//             </div>
-//           </div>
-//         </div>
-//       </nav>
-
-//       <div className="shrink-0 border-t border-slate-300 px-3 py-3 dark:border-slate-800">
-//         <div className="rounded-xl border border-slate-300 bg-slate-200/70 p-3 dark:border-slate-800 dark:bg-slate-950/60">
-//           <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-600 dark:text-slate-400">
-//             Estado del sistema
-//           </p>
-
-//           <div className="mt-2 flex items-center justify-between gap-2">
-//             <span className="text-[12px] text-slate-700 dark:text-slate-300">
-//               Core
-//             </span>
-
-//             <span className="rounded-full border border-emerald-400 bg-emerald-300 px-2 py-0.5 text-[9px] font-semibold text-emerald-900 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-400">
-//               ONLINE
-//             </span>
-//           </div>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// }
-
-// export default function DashboardSidebar({ appName }: { appName: string }) {
-//   return (
-//     <aside className="hidden h-screen min-h-0 w-72 shrink-0 border-r border-slate-300 bg-slate-100/90 backdrop-blur-sm transition-colors dark:border-slate-800 dark:bg-slate-900/85 lg:flex lg:flex-col">
-//       <DashboardSidebarContent appName={appName} />
-//     </aside>
-//   );
-// }
-
 "use client";
 
 import type { ComponentType } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ChevronDown,
+  Tv,
   Database,
   FileText,
   Layers3,
@@ -303,8 +32,8 @@ type NavGroup = {
 
 export const navGroups: NavGroup[] = [
   {
-    label: "General",
-    items: [{ label: "Dashboard", href: "/dashboard", icon: LayoutDashboard }],
+    label: "",
+    items: [{ label: "Vista general", href: "/dashboard", icon: LayoutDashboard }],
   },
   {
     label: "Administración",
@@ -319,7 +48,7 @@ export const navGroups: NavGroup[] = [
   },
   {
     label: "Sistema",
-    items: [{ label: "Logs", href: "/logs", icon: FileText }],
+    items: [{ label: "Auditoría", href: "/logs", icon: FileText }],
   },
 ];
 
@@ -362,19 +91,19 @@ function groupHasActive(pathname: string, items: NavChild[]) {
 
 function itemClass(active: boolean) {
   return [
-    "group flex h-8 items-center rounded-lg border px-2.5 text-[12px] font-medium leading-[1.25] transition",
+    "group flex h-9 items-center rounded-md border px-2.5 text-sm font-medium leading-[1.25] transition",
     active
-      ? "border-blue-200 bg-blue-50 text-blue-800 shadow-sm dark:border-cyan-900/60 dark:bg-cyan-950/40 dark:text-cyan-300"
-      : "border-transparent text-slate-800 hover:border-slate-300 hover:bg-slate-200/70 hover:text-slate-900 dark:text-slate-300 dark:hover:border-slate-800 dark:hover:bg-slate-800/80 dark:hover:text-white",
+      ? "border-violet-200 bg-violet-100 text-violet-800 dark:border-[#477786] dark:bg-[#34798b] dark:text-white"
+      : "border-transparent text-slate-800 hover:border-slate-300 hover:bg-slate-200/70 hover:text-slate-900 dark:text-slate-300 dark:hover:border-slate-800 dark:hover:bg-[#244b59] dark:hover:text-white",
   ].join(" ");
 }
 
 function subItemClass(active: boolean) {
   return [
-    "group flex h-8 items-center rounded-md border px-2 text-[11px] font-medium leading-[1.25] transition",
+    "group flex h-9 items-center rounded-md border px-2 text-xs font-medium leading-[1.25] transition",
     active
-      ? "border-blue-200 bg-blue-50 text-blue-800 shadow-sm dark:border-cyan-900/60 dark:bg-cyan-950/40 dark:text-cyan-300"
-      : "border-transparent text-slate-700 hover:border-slate-300 hover:bg-slate-200/70 hover:text-slate-900 dark:text-slate-400 dark:hover:border-slate-800 dark:hover:bg-slate-800/80 dark:hover:text-white",
+      ? "border-violet-200 bg-violet-100 text-violet-800 dark:border-[#477786] dark:bg-[#34798b] dark:text-white"
+      : "border-transparent text-slate-700 hover:border-slate-300 hover:bg-slate-200/70 hover:text-slate-900 dark:text-slate-400 dark:hover:border-slate-800 dark:hover:bg-[#244b59] dark:hover:text-white",
   ].join(" ");
 }
 
@@ -388,6 +117,15 @@ export function DashboardSidebarContent({
   appName,
 }: SidebarContentProps) {
   const pathname = usePathname();
+  const [user, setUser] = useState<{nombre:string;rol:string} | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/auth/me", {credentials:"include",cache:"no-store"})
+      .then(res => res.ok ? res.json() : null)
+      .then(data => { if (!cancelled && data?.ok && data.user) setUser(data.user); })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, []);
 
   const [configOpen, setConfigOpen] = useState(
     pathname.startsWith("/configuracion")
@@ -397,32 +135,25 @@ export function DashboardSidebarContent({
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="shrink-0 border-b border-slate-300 px-3 py-3 dark:border-slate-800">
-        <div
-          className="inline-flex max-w-full items-center rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-[9px] font-semibold uppercase leading-[1.25] tracking-[0.18em] text-blue-800 dark:border-cyan-900 dark:bg-cyan-950 dark:text-cyan-300"
-          title={appName}
-        >
-          <span className="truncate">{appName}</span>
+      <div className="flex shrink-0 items-center gap-2.5 px-4 py-4">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#34798b] text-white">
+          <Tv className="h-5 w-5" />
         </div>
-
-        <h1 className="mt-2 text-[14px] font-semibold leading-[1.3] tracking-tight text-slate-900 dark:text-white">
-          Panel administrativo
-        </h1>
-
-        <p className="mt-0.5 truncate text-[11px] leading-[1.35] text-slate-600 dark:text-slate-400">
-          Gestión central del sistema IPTV
-        </p>
+        <div className="min-w-0">
+          <h1 title={appName} className="truncate text-sm font-semibold tracking-tight text-slate-900 dark:text-white">{appName}</h1>
+          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-300">TV Core · IPTV</p>
+        </div>
       </div>
 
-      <nav className="sidebar-scroll min-h-0 flex-1 overflow-y-auto px-2.5 py-3">
+      <nav className="sidebar-scroll min-h-0 flex-1 overflow-y-auto px-3 py-3">
         <div className="space-y-3">
           {navGroups.map((group) => {
             const activeGroup = groupHasActive(pathname, group.items);
 
             return (
               <div key={group.label}>
-                <div className="mb-1 flex items-center justify-between px-1.5">
-                  <span className="text-[9px] font-semibold uppercase leading-[1.3] tracking-[0.18em] text-slate-500 dark:text-slate-500">
+                <div className={group.label ? "mb-1 flex items-center justify-between px-1.5" : "hidden"}>
+                  <span className="text-[11px] font-medium uppercase leading-[1.3] tracking-[0.13em] text-slate-500 dark:text-slate-400">
                     {group.label}
                   </span>
 
@@ -430,8 +161,8 @@ export function DashboardSidebarContent({
                     className={[
                       "h-3 w-3 transition",
                       activeGroup
-                        ? "text-blue-600 dark:text-cyan-400"
-                        : "text-slate-400 dark:text-slate-600",
+                        ? "text-violet-600 dark:text-[#a2d1d7]"
+                        : "text-slate-400 dark:text-slate-500",
                     ].join(" ")}
                   />
                 </div>
@@ -450,10 +181,10 @@ export function DashboardSidebarContent({
                       >
                         <Icon
                           className={[
-                            "mr-2.5 h-3.5 w-3.5 shrink-0 transition",
+                            "mr-2.5 h-4 w-4 shrink-0 transition",
                             active
-                              ? "text-blue-600 dark:text-cyan-400"
-                              : "text-slate-500 group-hover:text-blue-600 dark:text-slate-500 dark:group-hover:text-cyan-400",
+                              ? "text-violet-600 dark:text-[#a2d1d7]"
+                              : "text-slate-500 group-hover:text-violet-600 dark:text-slate-400 dark:group-hover:text-[#a2d1d7]",
                           ].join(" ")}
                         />
 
@@ -468,14 +199,14 @@ export function DashboardSidebarContent({
 
           <div>
             <div className="mb-1 flex items-center justify-between px-1.5">
-              <span className="text-[9px] font-semibold uppercase leading-[1.3] tracking-[0.18em] text-slate-500 dark:text-slate-500">
+              <span className="text-[11px] font-medium uppercase leading-[1.3] tracking-[0.13em] text-slate-500 dark:text-slate-400">
                 Configuración
               </span>
 
               <button
                 type="button"
                 onClick={() => setConfigOpen((prev) => !prev)}
-                className="rounded-md p-1 text-slate-500 hover:bg-slate-200 hover:text-blue-600 dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-cyan-400"
+                className="rounded-md p-1 text-slate-500 hover:bg-slate-200 hover:text-violet-600 dark:text-slate-400 dark:hover:bg-[#244b59] dark:hover:text-[#a2d1d7]"
                 aria-label="Abrir o cerrar configuración"
               >
                 <ChevronDown
@@ -483,8 +214,8 @@ export function DashboardSidebarContent({
                     "h-3 w-3 transition",
                     configOpen ? "rotate-180" : "",
                     configActive
-                      ? "text-blue-600 dark:text-cyan-400"
-                      : "text-slate-400 dark:text-slate-600",
+                      ? "text-violet-600 dark:text-[#a2d1d7]"
+                      : "text-slate-400 dark:text-slate-500",
                   ].join(" ")}
                 />
               </button>
@@ -500,10 +231,10 @@ export function DashboardSidebarContent({
               >
                 <Settings
                   className={[
-                    "mr-2.5 h-3.5 w-3.5 shrink-0",
+                    "mr-2.5 h-4 w-4 shrink-0",
                     configActive
-                      ? "text-blue-600 dark:text-cyan-400"
-                      : "text-slate-500 group-hover:text-blue-600 dark:text-slate-500 dark:group-hover:text-cyan-400",
+                      ? "text-violet-600 dark:text-[#a2d1d7]"
+                      : "text-slate-500 group-hover:text-violet-600 dark:text-slate-400 dark:group-hover:text-[#a2d1d7]",
                   ].join(" ")}
                 />
 
@@ -527,8 +258,8 @@ export function DashboardSidebarContent({
                           className={[
                             "mr-2 h-3 w-3 shrink-0",
                             active
-                              ? "text-blue-600 dark:text-cyan-400"
-                              : "text-slate-500 group-hover:text-blue-600 dark:text-slate-500 dark:group-hover:text-cyan-400",
+                              ? "text-violet-600 dark:text-[#a2d1d7]"
+                              : "text-slate-500 group-hover:text-violet-600 dark:text-slate-400 dark:group-hover:text-[#a2d1d7]",
                           ].join(" ")}
                         />
 
@@ -544,31 +275,14 @@ export function DashboardSidebarContent({
           </div>
         </div>
       </nav>
-
-      <div className="shrink-0 border-t border-slate-300 px-2.5 py-2.5 dark:border-slate-800">
-        <div className="rounded-lg border border-slate-300 bg-slate-200/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
-          <p className="text-[9px] font-semibold uppercase leading-[1.3] tracking-[0.16em] text-slate-600 dark:text-slate-400">
-            Estado del sistema
-          </p>
-
-          <div className="mt-1.5 flex items-center justify-between gap-2">
-            <span className="text-[11px] leading-[1.3] text-slate-700 dark:text-slate-300">
-              Core
-            </span>
-
-            <span className="rounded-full border border-emerald-400 bg-emerald-300 px-1.5 py-0.5 text-[8px] font-semibold leading-[1.2] text-emerald-900 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-400">
-              ONLINE
-            </span>
-          </div>
-        </div>
-      </div>
+      {user && <div className="mx-3 flex shrink-0 items-center gap-2 border-t border-[#42606a] py-4 text-white"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#34798b] text-xs">{user.nombre.trim().split(/\s+/).slice(0,2).map(n=>n[0]).join("").toUpperCase()}</span><div className="min-w-0"><p className="truncate text-xs font-medium" title={user.nombre}>{user.nombre}</p><p className="truncate text-[11px] text-slate-300">{user.rol==="admin"?"Administrador":user.rol}</p></div></div>}
     </div>
   );
 }
 
 export default function DashboardSidebar({ appName }: { appName: string }) {
   return (
-    <aside className="hidden h-dvh min-h-0 w-60 shrink-0 border-r border-slate-300 bg-slate-100/90 backdrop-blur-sm transition-colors dark:border-slate-800 dark:bg-slate-900/85 lg:flex lg:flex-col 2xl:w-64">
+    <aside className="dark hidden h-dvh min-h-0 w-[220px] shrink-0 border-r border-slate-200 bg-white transition-colors dark:border-slate-800 dark:bg-[#183845] lg:flex lg:flex-col 2xl:w-[220px]">
       <DashboardSidebarContent appName={appName} />
     </aside>
   );

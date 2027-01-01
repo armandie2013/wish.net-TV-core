@@ -270,7 +270,7 @@ function ChannelSelect({
             left: dropdownStyle.left,
             width: dropdownStyle.width,
           }}
-          className="z-[9999] overflow-hidden rounded-xl border border-slate-300 bg-white shadow-2xl shadow-slate-950/20 dark:border-slate-700 dark:bg-slate-950 dark:shadow-black/60"
+          className="tv-page-theme tv-surface tv-plan-picker z-[9999] overflow-hidden rounded-xl border border-slate-300 bg-white shadow-2xl shadow-slate-950/20 dark:border-slate-700 dark:bg-slate-950 dark:shadow-black/60"
         >
           <div className="border-b border-slate-200 p-2 dark:border-slate-800">
             <input
@@ -584,7 +584,7 @@ export default function PlanGridEditor({
             <button
               type="button"
               onClick={applyCantidad}
-              className="inline-flex h-8 shrink-0 items-center justify-center rounded-lg border border-blue-200 bg-blue-50 px-3 text-[11px] font-medium text-blue-800 transition hover:bg-blue-100 dark:border-cyan-500/20 dark:bg-cyan-500/10 dark:text-cyan-400 dark:hover:bg-cyan-500/20"
+              className="tv-primary inline-flex h-8 shrink-0 items-center justify-center rounded-lg 2xl:h-9 border border-blue-200 bg-blue-50 px-3 text-[11px] font-medium text-blue-800 transition hover:bg-blue-100 dark:border-cyan-500/20 dark:bg-cyan-500/10 dark:text-cyan-400 dark:hover:bg-cyan-500/20"
             >
               Aplicar
             </button>
@@ -612,8 +612,8 @@ export default function PlanGridEditor({
         readOnly
       />
 
-      <div className="rounded-xl border border-slate-300 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
-        <div className="border-b border-slate-300 px-3 py-2 dark:border-slate-800">
+      <div className="tv-plan-grid rounded-lg border border-slate-300 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
+        <div className="tv-plan-grid-heading border-b border-slate-300 px-3 py-2 dark:border-slate-800">
           <h2 className="text-[12px] font-semibold text-slate-900 dark:text-slate-100">
             Grilla del plan
           </h2>
@@ -626,7 +626,7 @@ export default function PlanGridEditor({
 
         <div className="overflow-x-auto">
           <table className="min-w-full text-[11px]">
-            <thead className="sticky top-0 z-10 bg-slate-100 text-left text-[10px] uppercase tracking-[0.14em] text-slate-500 dark:bg-slate-900/95">
+            <thead className="tv-table-heading sticky top-0 z-10 bg-slate-100 text-left text-[10px] uppercase tracking-[0.14em] text-slate-500 dark:bg-slate-900/95">
               <tr className="border-b border-slate-300 dark:border-slate-800">
                 <th className="w-[58px] px-3 py-2 text-center font-semibold">
                   N°

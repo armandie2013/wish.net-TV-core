@@ -80,7 +80,7 @@ export const createUserSchema = z.object({
 
   conexionesPermitidas: z.coerce
     .number({
-      invalid_type_error: "Las conexiones permitidas deben ser un número",
+      error: "Las conexiones permitidas deben ser un número",
     })
     .int("Las conexiones permitidas deben ser enteras")
     .min(1, "Debe ser al menos 1"),

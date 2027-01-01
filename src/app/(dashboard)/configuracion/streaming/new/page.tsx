@@ -37,7 +37,7 @@ export default async function NewStreamingNodePage({
         />
 
         {error ? (
-          <div className="px-3 pt-3">
+          <div className="shrink-0">
             <AlertBox tone="red">{error}</AlertBox>
           </div>
         ) : null}
@@ -45,11 +45,11 @@ export default async function NewStreamingNodePage({
         <form
           action="/api/configuracion/streaming"
           method="POST"
-          className="space-y-3 p-3"
+          className="shrink-0 space-y-4"
         >
           <FormGrid>
             <FormCard title="Datos del nodo">
-              <div className="grid gap-3 md:grid-cols-2">
+              <div className="grid gap-4 md:grid-cols-2">
                 <FormField
                   label="Nombre"
                   name="nombre"
@@ -116,7 +116,7 @@ export default async function NewStreamingNodePage({
           </FormGrid>
 
           <FormCard title="Health check">
-            <div className="grid gap-3 md:grid-cols-3">
+            <div className="grid gap-4 md:grid-cols-3">
               <FormField
                 label="Path"
                 name="healthCheckPath"

@@ -38,14 +38,14 @@ export const createStreamingNodeSchema = z.object({
 
   puerto: z.coerce
     .number({
-      invalid_type_error: "El puerto debe ser un número",
+      error: "El puerto debe ser un número",
     })
     .int("El puerto debe ser un número entero")
     .min(1, "El puerto debe ser mayor a 0"),
 
   prioridad: z.coerce
     .number({
-      invalid_type_error: "La prioridad debe ser un número",
+      error: "La prioridad debe ser un número",
     })
     .int("La prioridad debe ser un número entero")
     .min(1, "La prioridad mínima es 1"),
@@ -58,7 +58,7 @@ export const createStreamingNodeSchema = z.object({
 
   healthTimeoutMs: z.coerce
     .number({
-      invalid_type_error: "El timeout debe ser un número",
+      error: "El timeout debe ser un número",
     })
     .int("El timeout debe ser entero")
     .min(500, "El timeout mínimo es 500 ms")

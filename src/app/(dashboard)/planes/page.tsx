@@ -1,3 +1,4 @@
+import { Pencil, Pause, Play } from "lucide-react";
 import { requireAdminPageAccess } from "@/lib/auth-guards";
 import { getAllPlans } from "@/services/plan.service";
 import {
@@ -7,6 +8,7 @@ import {
   CodeBadge,
   DashboardHeader,
   DashboardPanel,
+  DashboardListCard,
   DashboardSection,
   EmptyTableRow,
   KpiCard,
@@ -89,7 +91,7 @@ export default async function PlansPage({
         />
 
         {(error || success) && (
-          <div className="space-y-2 px-3 pt-3">
+          <div className="shrink-0 space-y-2">
             {error && <AlertBox tone="red">{error}</AlertBox>}
 
             {success === "plan-created" && (
@@ -106,7 +108,7 @@ export default async function PlansPage({
           </div>
         )}
 
-        <div className="grid grid-cols-2 gap-2 px-3 py-3 md:grid-cols-3 xl:grid-cols-5">
+        <div className="grid grid-cols-2 shrink-0 gap-4 md:grid-cols-3 xl:grid-cols-5">
           <KpiCard title="Total" value={totalPlans} desc="Planes cargados" />
 
           <KpiCard
@@ -120,25 +122,25 @@ export default async function PlansPage({
             title="Suspend."
             value={suspendedPlans}
             desc="Bloqueados"
-            tone={suspendedPlans > 0 ? "red" : "green"}
+            tone={suspendedPlans > 0 ? "red" : "neutral"}
           />
 
           <KpiCard
             title="Posiciones"
             value={totalPositions}
             desc="Total de espacios"
-            tone="cyan"
+            tone="neutral"
           />
 
           <KpiCard
             title="Habilitados"
             value={totalEnabledChannels}
             desc="Canales asignados"
-            tone="cyan"
+            tone="neutral"
           />
         </div>
 
-        <div className="px-3 pb-3">
+        <DashboardListCard title="Planes registrados" kind="plans">
           <TableShell minWidth="min-w-[860px]">
             <TableHead>
               <tr>
@@ -162,7 +164,7 @@ export default async function PlansPage({
                   Estado
                 </th>
 
-                <th className="w-[170px] px-2 py-2 text-center font-medium">
+                <th className="w-[184px] px-2 py-2 text-center font-medium">
                   Acciones
                 </th>
               </tr>
@@ -230,9 +232,9 @@ export default async function PlansPage({
                       </td>
 
                       <td className="px-2 py-2">
-                        <div className="flex items-center justify-center gap-1">
+                        <div className="tv-list-row-actions flex items-center justify-center gap-1">
                           <ActionLink href={`/planes/${plan._id}/edit`}>
-                            Editar
+                            <Pencil aria-hidden="true" /> Editar
                           </ActionLink>
 
                           <form
@@ -241,9 +243,10 @@ export default async function PlansPage({
                           >
                             <ActionButton
                               type="submit"
-                              tone={isActive ? "red" : "green"}
+                              tone={isActive ? "amber" : "green"}
                             >
-                              {isActive ? "Susp." : "Activar"}
+                              {isActive ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+                              {isActive ? "Suspender" : "Activar"}
                             </ActionButton>
                           </form>
                         </div>
@@ -254,7 +257,7 @@ export default async function PlansPage({
               )}
             </TableBody>
           </TableShell>
-        </div>
+        </DashboardListCard>
       </DashboardPanel>
     </DashboardSection>
   );

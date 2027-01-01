@@ -108,7 +108,7 @@ export default async function EditPlanPage({
         />
 
         {error ? (
-          <div className="px-3 pt-3">
+          <div className="shrink-0">
             <AlertBox tone="red">{error}</AlertBox>
           </div>
         ) : null}
@@ -116,10 +116,10 @@ export default async function EditPlanPage({
         <form
           action={`/api/planes/${plan._id}`}
           method="POST"
-          className="space-y-3 p-3"
+          className="shrink-0 space-y-4"
         >
           <FormCard title="Datos del plan">
-            <div className="grid gap-3 md:grid-cols-12">
+            <div className="grid gap-4 md:grid-cols-12">
               <div className="md:col-span-7">
                 <FormField
                   label="Nombre del plan"

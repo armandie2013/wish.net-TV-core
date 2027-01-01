@@ -1,4 +1,5 @@
 import "./globals.css";
+import { THEME_SELECTION_ENABLED } from "@/config/ui-theme";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { getGeneralSettings } from "@/services/general-settings.service";
@@ -15,15 +16,11 @@ export async function generateMetadata(): Promise<Metadata> {
 const themeScript = `
 (() => {
   try {
-    const savedTheme = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const theme = savedTheme || (prefersDark ? "dark" : "light");
-
-    if (theme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
+    const canChoose = ${JSON.stringify(THEME_SELECTION_ENABLED)};
+    // In the current release, ignore even a previously saved dark preference.
+    const theme = canChoose && localStorage.getItem("theme") === "dark" ? "dark" : "light";
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    document.documentElement.style.colorScheme = theme;
   } catch (_) {}
 })();
 `;

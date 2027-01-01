@@ -99,7 +99,7 @@ export default async function EditUserPage({
         />
 
         {(error || success || protectedUser) && (
-          <div className="space-y-2 px-3 pt-3">
+          <div className="shrink-0 space-y-2">
             {error ? <AlertBox tone="red">{error}</AlertBox> : null}
 
             {success === "user-updated" ? (
@@ -118,11 +118,11 @@ export default async function EditUserPage({
         <form
           action={`/api/users/${user._id}`}
           method="POST"
-          className="space-y-3 p-3"
+          className="shrink-0 space-y-4"
         >
           <FormGrid>
             <FormCard title="Datos del usuario">
-              <div className="grid gap-3 md:grid-cols-2">
+              <div className="grid gap-4 md:grid-cols-2">
                 <FormField
                   label="Nombre"
                   name="nombre"
@@ -160,7 +160,7 @@ export default async function EditUserPage({
             </FormCard>
 
             <FormCard title="Acceso y seguridad">
-              <div className="grid gap-3 md:grid-cols-2">
+              <div className="grid gap-4 md:grid-cols-2">
                 <FormSelect
                   label="Rol"
                   name="rol"
@@ -223,7 +223,7 @@ export default async function EditUserPage({
           </FormGrid>
 
           <FormCard title="Asignación IPTV">
-            <div className="grid gap-3 md:grid-cols-2">
+            <div className="grid gap-4 md:grid-cols-2">
               <FormSelect
                 label="Plan"
                 name="planId"

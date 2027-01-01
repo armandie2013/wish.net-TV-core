@@ -5,6 +5,7 @@ import {
   AlertBox,
   DashboardHeader,
   DashboardPanel,
+  DashboardListCard,
   DashboardSection,
   EmptyTableRow,
   KpiCard,
@@ -157,51 +158,51 @@ export default function LogsPage() {
     <DashboardSection>
       <DashboardPanel>
         <DashboardHeader
-          eyebrow="Logs"
-          title="Logs del sistema"
+          eyebrow="Sistema"
+          title="Auditoría del sistema"
           description="Últimos eventos registrados en la plataforma. La vista se actualiza automáticamente cada 30 segundos."
         />
 
         {error && (
-          <div className="px-3 pt-3">
+          <div className="shrink-0">
             <AlertBox tone="red">{error}</AlertBox>
           </div>
         )}
 
-        <div className="grid grid-cols-5 gap-2 px-3 py-3 max-lg:grid-cols-2 max-sm:grid-cols-1">
+        <div className="grid grid-cols-5 shrink-0 gap-4 max-lg:grid-cols-2 max-sm:grid-cols-1">
           <KpiCard title="Total" value={stats.total} desc="Eventos cargados" />
 
           <KpiCard
             title="Usuarios"
             value={stats.withActor}
             desc="Con actor"
-            tone="cyan"
+            tone="neutral"
           />
 
           <KpiCard
             title="Sistema"
             value={stats.system}
             desc="Eventos internos"
-            tone="amber"
+            tone="neutral"
           />
 
           <KpiCard
             title="Destino"
             value={stats.withTarget}
             desc="Con objetivo"
-            tone="violet"
+            tone="neutral"
           />
 
           <KpiCard
             title="Último"
             value={stats.lastLog}
             desc="Evento recibido"
-            tone="green"
+            tone="neutral"
           />
         </div>
 
-        <div className="px-3 pb-3">
-          <TableShell minWidth="min-w-[1080px]" maxHeight="max-h-[690px]">
+        <DashboardListCard title="Eventos registrados" kind="audit">
+          <TableShell minWidth="min-w-[1080px]" maxHeight="max-h-[calc(100dvh-320px)]">
             <TableHead>
               <tr>
                 <th className="w-[130px] px-2 py-2 text-left font-medium">
@@ -277,7 +278,7 @@ export default function LogsPage() {
               )}
             </TableBody>
           </TableShell>
-        </div>
+        </DashboardListCard>
       </DashboardPanel>
     </DashboardSection>
   );

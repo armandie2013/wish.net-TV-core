@@ -29,7 +29,7 @@
 
 //   return (
 //     <main className="min-h-screen bg-slate-950 px-4 py-10">
-//       <div className="mx-auto max-w-2xl overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/80 shadow-xl">
+//       <div className="tv-auth-card mx-auto max-w-2xl overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/80 shadow-xl">
 //         <div className="border-b border-slate-800 px-6 py-6">
 //           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-400">
 //             Seguridad
@@ -131,9 +131,9 @@ export default function ChangePasswordPage({
       : "";
 
   return (
-    <main className="min-h-screen bg-slate-100 px-4 py-10 dark:bg-slate-950">
-      <div className="mx-auto max-w-2xl overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-900/80">
-        <div className="border-b border-slate-300 px-6 py-6 dark:border-slate-800">
+    <main className="tv-page-theme tv-auth min-h-screen bg-slate-100 px-4 py-10 dark:bg-slate-950">
+      <div className="tv-auth-card mx-auto max-w-2xl overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-900/80">
+        <div className="tv-section-header border-b border-slate-300 px-6 py-6 dark:border-slate-800">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-700 dark:text-cyan-400">
             Seguridad
           </p>
@@ -167,7 +167,7 @@ export default function ChangePasswordPage({
           <div className="border-t border-slate-300 pt-5 dark:border-slate-800">
             <button
               type="submit"
-              className="inline-flex items-center justify-center rounded-xl border border-blue-200 bg-blue-50 px-5 py-2 text-sm font-semibold text-blue-800 transition hover:bg-blue-100 dark:border-cyan-500/20 dark:bg-cyan-500/10 dark:text-cyan-400 dark:hover:bg-cyan-500/20"
+              className="tv-primary inline-flex items-center justify-center rounded-xl border border-blue-200 bg-blue-50 px-5 py-2 text-sm font-semibold text-blue-800 transition hover:bg-blue-100 dark:border-cyan-500/20 dark:bg-cyan-500/10 dark:text-cyan-400 dark:hover:bg-cyan-500/20"
             >
               Guardar nueva contraseña
             </button>

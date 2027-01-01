@@ -79,7 +79,7 @@ export default async function NewLocationPage({
         />
 
         {error ? (
-          <div className="px-3 pt-3">
+          <div className="shrink-0">
             <AlertBox tone="red">{error}</AlertBox>
           </div>
         ) : null}
@@ -87,11 +87,11 @@ export default async function NewLocationPage({
         <form
           action="/api/configuracion/localidades"
           method="POST"
-          className="space-y-3 p-3"
+          className="shrink-0 space-y-4"
         >
           <FormGrid>
             <FormCard title="Datos de la localidad">
-              <div className="grid gap-3 md:grid-cols-2">
+              <div className="grid gap-4 md:grid-cols-2">
                 <FormField
                   label="Nombre"
                   name="nombre"
@@ -122,7 +122,7 @@ export default async function NewLocationPage({
             </FormCard>
 
             <FormCard title="Nodos asignados">
-              <div className="grid gap-3">
+              <div className="grid gap-4">
                 <FormSelect
                   label="Nodo principal"
                   name="streamingNodeId"

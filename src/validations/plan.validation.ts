@@ -70,7 +70,7 @@ const planBaseSchema = z.object({
 
   precio: z.coerce
     .number({
-      invalid_type_error: "El precio debe ser un número",
+      error: "El precio debe ser un número",
     })
     .min(0, "El precio no puede ser negativo")
     .optional()
@@ -80,7 +80,7 @@ const planBaseSchema = z.object({
 
   cantidadCanales: z.coerce
     .number({
-      invalid_type_error: "La cantidad de canales debe ser un número",
+      error: "La cantidad de canales debe ser un número",
     })
     .int("Debe ser un número entero")
     .min(1, "Debés indicar al menos 1 canal")

@@ -25,7 +25,7 @@ export const createM3uSourceSchema = z.object({
 
   prioridad: z.coerce
     .number({
-      invalid_type_error: "La prioridad debe ser un número",
+      error: "La prioridad debe ser un número",
     })
     .int("La prioridad debe ser un número entero")
     .min(1, "La prioridad mínima es 1"),
@@ -40,7 +40,7 @@ export const createM3uSourceSchema = z.object({
 
   intervaloMinutos: z.coerce
     .number({
-      invalid_type_error: "El intervalo debe ser un número",
+      error: "El intervalo debe ser un número",
     })
     .int("El intervalo debe ser un número entero")
     .min(1, "El intervalo mínimo es 1 minuto"),
