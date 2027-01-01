@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 
 type StreamingConnectionFieldsProps = {
   initialHost?: string;
@@ -38,42 +38,40 @@ export default function StreamingConnectionFields({
       ? ""
       : String(initialPuerto)
   );
-  const [urlBase, setUrlBase] = useState(initialUrlBase);
-  const [manualUrl, setManualUrl] = useState(Boolean(initialUrlBase));
-
-  const suggestedUrl = useMemo(() => buildUrlBase(host, puerto), [host, puerto]);
-
-  useEffect(() => {
-    if (!manualUrl) {
-      setUrlBase(suggestedUrl);
-    }
-  }, [suggestedUrl, manualUrl]);
+  // null means automatic. Derived URLs update in the very same render as
+  // Host/IP and Puerto; no effect-driven intermediate URL or flicker.
+  const [manualUrl, setManualUrl] = useState<string | null>(initialUrlBase || null);
+  const suggestedUrl = buildUrlBase(host, puerto);
+  const urlBase = manualUrl ?? suggestedUrl;
+  const canUseSuggestedUrl =
+    manualUrl !== null && Boolean(suggestedUrl) && manualUrl !== suggestedUrl;
 
   function handleUseSuggestedUrl() {
-    setUrlBase(suggestedUrl);
-    setManualUrl(false);
+    setManualUrl(null);
   }
 
   return (
-    <div className="grid gap-3 md:grid-cols-2">
+    <div className="grid gap-4 md:grid-cols-2">
       <div className="md:col-span-2">
-        <div className="flex items-center justify-between gap-2">
+        <div className="tv-streaming-url-heading flex h-7 min-h-7 items-center justify-between gap-2">
           <label
             htmlFor="urlBase"
-            className="mb-1 block text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400"
+            className="block text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400"
           >
             URL base
           </label>
 
-          {suggestedUrl && urlBase !== suggestedUrl ? (
-            <button
-              type="button"
-              onClick={handleUseSuggestedUrl}
-              className="mb-1 inline-flex h-6 items-center justify-center rounded-md border border-cyan-300 bg-cyan-50 px-2 text-[10px] font-medium text-cyan-700 transition hover:bg-cyan-100 dark:border-cyan-500/30 dark:bg-cyan-500/10 dark:text-cyan-200 dark:hover:bg-cyan-500/20"
-            >
-              Usar sugerida
-            </button>
-          ) : null}
+          {/* Always reserve the action's space, even when it is not needed.
+              An invisible, disabled action cannot receive focus or clicks. */}
+          <button
+            type="button"
+            onClick={handleUseSuggestedUrl}
+            disabled={!canUseSuggestedUrl}
+            aria-hidden={!canUseSuggestedUrl}
+            className={`inline-flex h-6 shrink-0 items-center justify-center rounded-md border border-cyan-300 bg-cyan-50 px-2 text-[10px] font-medium text-cyan-700 transition-colors hover:bg-cyan-100 dark:border-cyan-500/30 dark:bg-cyan-500/10 dark:text-cyan-200 dark:hover:bg-cyan-500/20 ${canUseSuggestedUrl ? "" : "invisible"}`}
+          >
+            Usar sugerida
+          </button>
         </div>
 
         <input
@@ -82,8 +80,7 @@ export default function StreamingConnectionFields({
           name="urlBase"
           value={urlBase}
           onChange={(event) => {
-            setUrlBase(event.target.value);
-            setManualUrl(true);
+            setManualUrl(event.target.value);
           }}
           placeholder="Ej: http://10.254.1.15:5001"
           className="h-9 w-full rounded-lg border border-slate-300 bg-white px-3 text-[12px] text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-950/60 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-cyan-500/50 dark:focus:ring-cyan-500/10"
@@ -110,7 +107,7 @@ export default function StreamingConnectionFields({
           value={host}
           onChange={(event) => {
             setHost(event.target.value);
-            setManualUrl(false);
+            setManualUrl(null);
           }}
           placeholder="Ej: 10.254.1.15"
           className="h-9 w-full rounded-lg border border-slate-300 bg-white px-3 text-[12px] text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-950/60 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-cyan-500/50 dark:focus:ring-cyan-500/10"
@@ -136,7 +133,7 @@ export default function StreamingConnectionFields({
           value={puerto}
           onChange={(event) => {
             setPuerto(event.target.value);
-            setManualUrl(false);
+            setManualUrl(null);
           }}
           min={1}
           max={65535}

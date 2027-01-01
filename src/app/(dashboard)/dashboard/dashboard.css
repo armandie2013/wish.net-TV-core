@@ -1,0 +1,127 @@
+.tv-dashboard{--tv-panel:#f9fbfc;--tv-border:#d3dde2;--tv-line:#e0e7eb;--tv-shadow:0 3px 6px #1b43500a,0 6px 16px #1b43500a;color:#233b46;}
+.tv-dashboard .tv-panel{background:var(--tv-panel);border:1px solid var(--tv-border);border-radius:13px;box-shadow:var(--tv-shadow);overflow:hidden;}
+.live-update{display:flex;align-items:center;gap:8px;background:#f7f9fa;border:1px solid #d3dde2;padding:8px 12px;border-radius:18px;font-size:12px;color:#58717a;}
+.update-dot{width:8px;height:8px;border-radius:50%;background:#459a77}.update-dot.failed{background:#c25353;}
+.broadcast-card{position:relative;overflow:hidden;background:linear-gradient(105deg,#1c4554,#286877);color:#f8fcfd;border-radius:14px;padding:17px 24px;display:grid;grid-template-columns:1.4fr 1fr;gap:22px;box-shadow:0 5px 18px #214e5f20;}
+.broadcast-card:after{content:"";position:absolute;right:-100px;top:-146px;width:390px;height:390px;border:1px solid #b9d9dc18;border-radius:50%;pointer-events:none;}
+.broadcast-number{font-size:56px;font-weight:700;line-height:.96;letter-spacing:-2px;font-variant-numeric:tabular-nums;}
+.broadcast-side{position:relative;z-index:1;border-left:1px solid #e2f0f02b;padding-left:24px;display:grid;align-content:center;gap:12px;}
+.broadcast-separator{height:1px;background:#e2f0f02b;}
+.broadcast-track{height:8px;border-radius:8px;overflow:hidden;background:#f6f9fa25;}
+.broadcast-fill{height:100%;border-radius:8px;background:#f0ad78;}
+.network-panel{padding:14px 17px 13px;}
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;}
+.section-heading h2{font-size:17px;font-weight:700;letter-spacing:-.2px;}
+.section-heading p{font-size:12px;color:#627680;margin-top:3px;}
+.muted-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#34798b;font-weight:600;white-space:nowrap;}
+.network-node{display:flex;align-items:center;gap:8px;background:#eef3f5;border:1px solid #dde6e9;border-radius:9px;padding:8px 9px;min-width:0;}
+.node-light{width:9px;height:9px;flex:none;border-radius:50%;background:#8797a1;}
+.node-light.on{background:#399b75;box-shadow:0 0 0 3px #399b7520;}
+.node-light.off{background:#c75d54;box-shadow:0 0 0 3px #c75d5420;}
+.tv-dashboard .tv-panel-header{background:transparent;border-color:var(--tv-line);min-height:47px;}
+.tv-detail-body{padding:0 13px 10px;}
+.account-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0;flex-wrap:wrap;}
+.account-tabs{display:flex;gap:3px;background:#eaf0f2;border-radius:9px;padding:3px;}
+.account-tabs button{padding:6px 10px;font-size:12px;color:#526c76;border-radius:6px;}
+.account-tabs button.selected{background:#f9fbfc;color:#2b7183;font-weight:600;box-shadow:0 1px 3px #21465218;}
+.tv-search{background:#f4f7f8;border-color:var(--tv-border);}
+.tv-table-head{background:#eaf0f2;}
+.tv-table-head th{padding:9px;font-size:12px;font-weight:500;color:#567079;}
+.tv-table-body tr{background:transparent!important;border-bottom:1px solid var(--tv-line);}
+.tv-table-body tr:last-child{border-bottom:0;}
+.tv-table-body tr:hover{background:#f1f6f7!important;}
+.tv-table-body td{padding:6px 9px;vertical-align:middle;}
+.account-initials{width:29px;height:29px;flex:none;display:grid;place-items:center;border-radius:50%;background:#e2edef;color:#3c7380;font-size:11px;}
+.plain-device{background:transparent!important;border:0!important;padding:0!important;}
+.tv-dashboard .tv-item{background:transparent!important;border:0!important;border-bottom:1px solid var(--tv-line)!important;border-radius:0;padding:5px 7px;}
+.tv-dashboard .tv-item:last-child{border-bottom:0!important;}
+.tv-dashboard :is(button,a,input):focus-visible{outline:2px solid #428797;outline-offset:2px;}
+.tv-dashboard *{scrollbar-width:thin;scrollbar-color:#b0c0c7 transparent;}
+
+@media(max-width:600px){.broadcast-card{grid-template-columns:1fr;}.broadcast-side{border-left:0;padding-left:0;border-top:1px solid #e2f0f02b;padding-top:15px}}
+.broadcast-card{min-height:190px;}
+.network-vertical{padding:18px;}
+.network-summary{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;background:#eef3f5;border:1px solid #dce6e9;border-radius:10px;padding:12px 13px;margin-top:15px;font-size:12px;color:#58717a;}
+.network-summary>span{display:flex;align-items:center;gap:7px;white-space:nowrap;}
+.network-summary b{font-size:15px;color:#29434d;}
+.network-groups{display:grid;gap:14px;margin-top:14px;}
+.node-group{display:grid;gap:7px;}
+.node-group-title{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:12px;color:#65818a;padding:0 2px;}
+.network-vertical .vertical-node{padding:10px 12px;min-height:58px;border-radius:9px;background:#f0f4f6;border-color:#dfe7ea;gap:11px;}
+.vertical-node-icon{width:35px;height:35px;flex:none;display:grid;place-items:center;background:#e0eaed;border-radius:8px;color:#507b87;}
+.node-status{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;white-space:nowrap;color:#637780;}
+.node-status.online{color:#278463}.node-status.offline{color:#b7514a}.node-status .node-light{width:7px;height:7px;box-shadow:none;}
+.broadcast-fill.capacity-critical{background:#ff9b91}
+:root.dark .tv-dashboard{--tv-panel:#1c2e39;--tv-border:#36505d;--tv-line:#304651;--tv-shadow:0 3px 12px #0002;color:#e4edf1}
+:root.dark .tv-dashboard :is(.live-update,.network-summary,.vertical-node,.account-tabs,.tv-search,.tv-table-head){background:#263b45;border-color:#38515d;color:#d2e3e9}
+:root.dark .tv-dashboard :is(.section-heading p,.node-group-title,.network-summary b,.tv-table-head th,.account-tabs button,.node-status){color:#bdcfd6}
+:root.dark .tv-dashboard .account-tabs button.selected{background:#3b626e;color:#f4fcff}
+:root.dark .tv-dashboard .tv-table-body tr:hover{background:#263c47!important}
+:root.dark .tv-dashboard .muted-link{color:#8fc5d0}
+:root.dark .tv-dashboard .node-status.online{color:#8ad7b1}
+:root.dark .tv-dashboard .node-status.offline{color:#ffaaa3}
+:root.dark .tv-dashboard .vertical-node-icon,:root.dark .tv-dashboard .account-initials{background:#355661;color:#d0e8ed}
+:root.dark .tv-dashboard .text-slate-500{color:#a9bfc8}
+
+
+/* TV Core V5.0 preview: scoped to the approved overview, retaining density,
+   responsive behavior and the 20fr / 7fr desktop distribution. */
+.tv-dashboard {
+  --tv-panel: #f9fbfc;
+  --tv-border: #cbd9df;
+  --tv-line: #dbe5e9;
+  --tv-shadow: 0 3px 6px #1b43500b, 0 8px 18px #1b43500c;
+}
+.tv-dashboard .tv-panel { border-radius: 16px; }
+.tv-dashboard svg.lucide { stroke-width: 1.75; }
+.tv-dashboard .broadcast-card {
+  background: linear-gradient(105deg, #184553, #246b79);
+  border: 1px solid #1c4e5a;
+  border-radius: 16px;
+  padding: 16px 24px;
+  gap: 24px;
+  box-shadow: 0 4px 12px #17455322;
+}
+.tv-dashboard .broadcast-card::after { opacity: .6; }
+.tv-dashboard .broadcast-track { height: 8px; border-radius: 4px; background: #f6f9fa35; }
+.tv-dashboard .broadcast-side { gap: 12px; }
+.tv-dashboard .tv-panel-header {
+  background: #f9fbfc;
+  border-color: var(--tv-line);
+}
+.tv-dashboard .tv-detail-body { padding: 0 16px 8px; }
+.tv-dashboard .account-toolbar { gap: 16px; margin: 8px 0; }
+.tv-dashboard .account-tabs { gap: 4px; padding: 4px; border-radius: 8px; background: #e8eff2; }
+.tv-dashboard .account-tabs button { padding: 5px 8px; border: 1px solid transparent; border-radius: 6px; }
+.tv-dashboard .account-tabs button.selected { border-color: #c7dade; background: #f9fbfc; color: #225b69; }
+.tv-dashboard .tv-search { background: #f7f9fa; border-color: #cbd9df; border-radius: 8px; }
+.tv-dashboard .tv-table { border-radius: 8px; }
+.tv-dashboard .tv-table-head { background: #dbe6e9; }
+.tv-dashboard .tv-table-head th { padding: 8px; font-weight: 600; color: #36515d; }
+.tv-dashboard .tv-table-body td { padding: 6px 8px; }
+.tv-dashboard .account-initials { width: 28px; height: 28px; background: #dcebed; color: #286877; }
+.tv-dashboard .tv-item { padding: 8px 4px; }
+.tv-dashboard .network-vertical { padding: 16px; }
+.tv-dashboard .section-heading { gap: 8px; }
+.tv-dashboard .section-heading p { margin-top: 4px; }
+.tv-dashboard .network-summary { margin-top: 16px; border-color: #d1dfe4; background: #edf3f5; border-radius: 8px; padding: 12px 8px; gap: 8px; }
+.tv-dashboard .network-summary > span { gap: 4px; }
+.tv-dashboard .network-groups { margin-top: 16px; gap: 16px; }
+.tv-dashboard .node-group { gap: 8px; }
+.tv-dashboard .node-group-title { padding: 0; color: #58717c; }
+.tv-dashboard .network-vertical .vertical-node { gap: 8px; padding: 8px; min-height: 58px; border-radius: 8px; background: #eff4f6; border-color: #d2dfe4; }
+.tv-dashboard .vertical-node-icon { width: 36px; height: 36px; border-radius: 8px; color: #286877; background: #dce9ed; }
+.tv-dashboard .node-status { gap: 4px; }
+.tv-dashboard .node-status.offline { color: #ad433b; }
+:root.dark .tv-dashboard { --tv-border: #36505d; --tv-line: #304651; --tv-shadow: 0 3px 12px #0003; }
+:root.dark .tv-dashboard .tv-panel-header { background: #1c2e39; }
+:root.dark .tv-dashboard :is(.account-tabs, .network-summary, .vertical-node, .tv-search, .tv-table-head) { background: #263b45; border-color: #38515d; }
+:root.dark .tv-dashboard .tv-table-head th { color: #d2e3e9; }
+:root.dark .tv-dashboard .account-tabs button.selected { background: #3b626e; color: #f4fcff; border-color: #477786; }
+:root.dark .tv-dashboard :is(.vertical-node-icon, .account-initials) { background: #355661; color: #d0e8ed; }
+:root.dark .tv-dashboard .node-group-title { color: #bdcfd6; }
+:root.dark .tv-dashboard .node-status.offline { color: #ffaaa3; }
+@media (max-width: 600px) {
+  .tv-dashboard .broadcast-card { padding: 16px; gap: 16px; }
+  .tv-dashboard .broadcast-side { padding-top: 16px; }
+}

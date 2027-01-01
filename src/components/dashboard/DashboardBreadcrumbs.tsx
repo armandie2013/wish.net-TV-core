@@ -11,19 +11,19 @@
 
 // function getBreadcrumbs(pathname: string): Crumb[] {
 //   if (pathname === "/dashboard") {
-//     return [{ label: "Dashboard" }];
+//     return [{ label: "Vista general" }];
 //   }
 
 //   if (pathname === "/users") {
 //     return [
-//       { label: "Dashboard", href: "/dashboard" },
+//       { label: "Vista general", href: "/dashboard" },
 //       { label: "Usuarios" },
 //     ];
 //   }
 
 //   if (pathname === "/users/new") {
 //     return [
-//       { label: "Dashboard", href: "/dashboard" },
+//       { label: "Vista general", href: "/dashboard" },
 //       { label: "Usuarios", href: "/users" },
 //       { label: "Nuevo" },
 //     ];
@@ -31,7 +31,7 @@
 
 //   if (pathname.match(/^\/users\/[^/]+\/edit$/)) {
 //     return [
-//       { label: "Dashboard", href: "/dashboard" },
+//       { label: "Vista general", href: "/dashboard" },
 //       { label: "Usuarios", href: "/users" },
 //       { label: "Editar" },
 //     ];
@@ -39,7 +39,7 @@
 
 //   if (pathname.match(/^\/users\/[^/]+\/password$/)) {
 //     return [
-//       { label: "Dashboard", href: "/dashboard" },
+//       { label: "Vista general", href: "/dashboard" },
 //       { label: "Usuarios", href: "/users" },
 //       { label: "Restablecer contraseña" },
 //     ];
@@ -47,47 +47,47 @@
 
 //   if (pathname.startsWith("/clientes")) {
 //     return [
-//       { label: "Dashboard", href: "/dashboard" },
+//       { label: "Vista general", href: "/dashboard" },
 //       { label: "Clientes" },
 //     ];
 //   }
 
 //   if (pathname.startsWith("/planes")) {
 //     return [
-//       { label: "Dashboard", href: "/dashboard" },
+//       { label: "Vista general", href: "/dashboard" },
 //       { label: "Planes" },
 //     ];
 //   }
 
 //   if (pathname.startsWith("/canales")) {
 //     return [
-//       { label: "Dashboard", href: "/dashboard" },
+//       { label: "Vista general", href: "/dashboard" },
 //       { label: "Canales" },
 //     ];
 //   }
 
 //   if (pathname.startsWith("/playlists")) {
 //     return [
-//       { label: "Dashboard", href: "/dashboard" },
+//       { label: "Vista general", href: "/dashboard" },
 //       { label: "Playlists" },
 //     ];
 //   }
 
 //   if (pathname.startsWith("/logs")) {
 //     return [
-//       { label: "Dashboard", href: "/dashboard" },
-//       { label: "Logs" },
+//       { label: "Vista general", href: "/dashboard" },
+//       { label: "Auditoría" },
 //     ];
 //   }
 
 //   if (pathname.startsWith("/configuracion")) {
 //     return [
-//       { label: "Dashboard", href: "/dashboard" },
+//       { label: "Vista general", href: "/dashboard" },
 //       { label: "Configuración" },
 //     ];
 //   }
 
-//   return [{ label: "Dashboard", href: "/dashboard" }];
+//   return [{ label: "Vista general", href: "/dashboard" }];
 // }
 
 // export default function DashboardBreadcrumbs() {
@@ -144,19 +144,19 @@ type Crumb = {
 
 function getBreadcrumbs(pathname: string): Crumb[] {
   if (pathname === "/dashboard") {
-    return [{ label: "Dashboard" }];
+    return [{ label: "Vista general" }];
   }
 
   if (pathname === "/users") {
     return [
-      { label: "Dashboard", href: "/dashboard" },
+      { label: "Vista general", href: "/dashboard" },
       { label: "Usuarios" },
     ];
   }
 
   if (pathname === "/users/new") {
     return [
-      { label: "Dashboard", href: "/dashboard" },
+      { label: "Vista general", href: "/dashboard" },
       { label: "Usuarios", href: "/users" },
       { label: "Nuevo" },
     ];
@@ -164,7 +164,7 @@ function getBreadcrumbs(pathname: string): Crumb[] {
 
   if (pathname.match(/^\/users\/[^/]+\/edit$/)) {
     return [
-      { label: "Dashboard", href: "/dashboard" },
+      { label: "Vista general", href: "/dashboard" },
       { label: "Usuarios", href: "/users" },
       { label: "Editar" },
     ];
@@ -172,7 +172,7 @@ function getBreadcrumbs(pathname: string): Crumb[] {
 
   if (pathname.match(/^\/users\/[^/]+\/password$/)) {
     return [
-      { label: "Dashboard", href: "/dashboard" },
+      { label: "Vista general", href: "/dashboard" },
       { label: "Usuarios", href: "/users" },
       { label: "Restablecer contraseña" },
     ];
@@ -180,47 +180,47 @@ function getBreadcrumbs(pathname: string): Crumb[] {
 
   if (pathname.startsWith("/clientes")) {
     return [
-      { label: "Dashboard", href: "/dashboard" },
+      { label: "Vista general", href: "/dashboard" },
       { label: "Clientes" },
     ];
   }
 
   if (pathname.startsWith("/planes")) {
     return [
-      { label: "Dashboard", href: "/dashboard" },
+      { label: "Vista general", href: "/dashboard" },
       { label: "Planes" },
     ];
   }
 
   if (pathname.startsWith("/canales")) {
     return [
-      { label: "Dashboard", href: "/dashboard" },
+      { label: "Vista general", href: "/dashboard" },
       { label: "Canales" },
     ];
   }
 
   if (pathname.startsWith("/playlists")) {
     return [
-      { label: "Dashboard", href: "/dashboard" },
+      { label: "Vista general", href: "/dashboard" },
       { label: "Playlists" },
     ];
   }
 
   if (pathname.startsWith("/logs")) {
     return [
-      { label: "Dashboard", href: "/dashboard" },
-      { label: "Logs" },
+      { label: "Vista general", href: "/dashboard" },
+      { label: "Auditoría" },
     ];
   }
 
   if (pathname.startsWith("/configuracion")) {
     return [
-      { label: "Dashboard", href: "/dashboard" },
+      { label: "Vista general", href: "/dashboard" },
       { label: "Configuración" },
     ];
   }
 
-  return [{ label: "Dashboard", href: "/dashboard" }];
+  return [{ label: "Vista general", href: "/dashboard" }];
 }
 
 export default function DashboardBreadcrumbs() {

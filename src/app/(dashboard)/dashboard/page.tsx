@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { Users, Tv, Server, ArrowUpRight, Search, Play } from "lucide-react";
+import Link from "next/link";
+import "./dashboard.css";
 
 type OnlineUser = {
   _id: string;
@@ -76,6 +79,11 @@ export default function DashboardPage() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [nodes, setNodes] = useState<StreamingNodeDashboard[]>([]);
   const [error, setError] = useState("");
+  const [nodesError, setNodesError] = useState("");
+  const [nodesLoaded, setNodesLoaded] = useState(false);
+  const [updatedAt, setUpdatedAt] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const [accountFilter, setAccountFilter] = useState<"all" | "active" | "limit">("all");
 
   async function loadStats() {
     try {
@@ -91,9 +99,12 @@ export default function DashboardPage() {
         return;
       }
 
-      if (data.ok) {
+      if (data.ok && data.stats) {
         setStats(data.stats);
+        setUpdatedAt(new Date().toISOString());
         setError("");
+      } else {
+        setError(data?.message || "No se pudo cargar el dashboard.");
       }
     } catch {
       setError("No se pudo conectar con /api/dashboard");
@@ -111,8 +122,14 @@ export default function DashboardPage() {
 
       if (res.ok && data?.ok && Array.isArray(data.nodes)) {
         setNodes(data.nodes);
+        setNodesLoaded(true);
+        setNodesError("");
+      } else {
+        setNodesError("No se pudo actualizar el estado de los nodos.");
       }
-    } catch {}
+    } catch {
+      setNodesError("No se pudo actualizar el estado de los nodos.");
+    }
   }
 
   async function sendHeartbeat() {
@@ -184,192 +201,100 @@ export default function DashboardPage() {
     (node) => String(node.healthStatus || "").toLowerCase() === "offline"
   ).length;
 
+  const onlineNodes = sortedNodes.filter(
+    (node) => String(node.healthStatus || "").toLowerCase() === "online"
+  ).length;
+  const filteredAccounts = sortedAccounts.filter((account) =>
+    [account.nombre, account.email, account.plan, account.localidad,
+      ...account.devices.map((device) => device.channelName)]
+      .some((value) => (value || "").toLowerCase().includes(query.trim().toLowerCase()))
+  );
+
+  const visibleAccounts = filteredAccounts.filter(account => accountFilter === "all" || (accountFilter === "active" ? account.conexionesActivas > 0 : account.alLimite));
+  const nodeStatusAvailable = nodesLoaded && !nodesError;
   return (
-    <div className="space-y-3 text-[12px] font-normal text-slate-800 dark:text-slate-200">
-      {error && (
-        <div className="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-xs text-red-700 dark:border-red-500/25 dark:bg-red-500/10 dark:text-red-200">
-          {error}
-        </div>
-      )}
-
-      <section className="grid grid-cols-2 gap-2 md:grid-cols-4 xl:grid-cols-8">
-        <Kpi
-          title="Online"
-          value={stats?.onlineUsers ?? "-"}
-          desc="Usuarios activos"
-          tone="cyan"
-        />
-        <Kpi
-          title="Usuarios"
-          value={stats?.totalUsers ?? "-"}
-          desc="Registrados"
-        />
-        <Kpi
-          title="Activos"
-          value={stats?.activeUsers ?? "-"}
-          desc="Habilitados"
-          tone="green"
-        />
-        <Kpi
-          title="Suspend."
-          value={stats?.suspendedUsers ?? "-"}
-          desc="Bloqueados"
-          tone="red"
-        />
-        <Kpi
-          title="Conex."
-          value={stats?.conexionesActivasTotal ?? "-"}
-          desc="Streams activos"
-          tone="cyan"
-        />
-        <Kpi
-          title="Capacidad"
-          value={stats?.conexionesPermitidasTotal ?? "-"}
-          desc="Total disponible"
-        />
-        <Kpi
-          title="Saturadas"
-          value={stats?.cuentasAlLimite ?? "-"}
-          desc="Cuentas límite"
-          tone="amber"
-        />
-        <Kpi
-          title="Nodos off"
-          value={offlineNodes}
-          desc="Infra caída"
-          tone={offlineNodes > 0 ? "red" : "green"}
-        />
-      </section>
-
-      <section className="rounded-lg border border-slate-300 bg-white px-3 py-2 shadow-sm dark:border-slate-800 dark:bg-slate-900/60">
-        <div className="flex items-center gap-3">
-          <span className="w-28 text-[10px] font-medium uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
-            Salud red
-          </span>
-
-          <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-            <div
-              className={`h-full ${
-                usagePercent >= 90
-                  ? "bg-red-500 dark:bg-red-400"
-                  : usagePercent >= 70
-                    ? "bg-amber-500 dark:bg-amber-400"
-                    : "bg-emerald-500 dark:bg-emerald-400"
-              }`}
-              style={{ width: `${Math.min(usagePercent, 100)}%` }}
-            />
+    <div className="tv-dashboard space-y-4 pb-6">
+      <div className="flex flex-wrap items-end justify-between gap-4 mb-4">
+        <div><h1 className="text-[28px] font-bold tracking-tight leading-tight">Vista general</h1>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Reproducciones, usuarios y disponibilidad de la red</p></div>
+        <div className="live-update" aria-live="polite"><span className={`update-dot ${error?"failed":""}`}/>{error?"Actualización interrumpida":updatedAt?`Actualizado a las ${formatTime(updatedAt)}`:"Cargando datos"}</div>
+      </div>
+      {(error||nodesError)&&<div role="alert" className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">{[error,nodesError].filter(Boolean).join(" ")}</div>}
+      <div className="tv-grid grid items-start gap-4 xl:grid-cols-[minmax(0,20fr)_minmax(310px,7fr)]">
+        <div className="grid min-w-0 gap-4 content-start">
+        <section className="broadcast-card">
+          <div className="broadcast-left">
+            <div className="flex items-center gap-2 text-sm font-medium text-[#dbe7ec]"><Play className="h-4 w-4 fill-current"/> Reproducciones en curso</div>
+            <div className="mt-3 flex items-baseline gap-2"><span className="broadcast-number">{stats?.conexionesActivasTotal??"—"}</span><span className="text-xl text-[#a7c4cd]">/ {stats?.conexionesPermitidasTotal??"—"}</span></div>
+            <div className="mt-4 max-w-[280px]">
+              <div className="flex justify-between text-xs text-[#dbe7ec]"><span>Capacidad utilizada</span><span>{stats?`${usagePercent}%`:"—"}</span></div>
+              <div className="broadcast-track mt-2" role="progressbar" aria-label="Capacidad de conexiones utilizada" aria-valuemin={0} aria-valuemax={100} aria-valuenow={stats ? Math.min(usagePercent, 100) : undefined}><div className={`broadcast-fill ${usagePercent>=90?"capacity-critical":""}`} style={{width:`${Math.min(usagePercent,100)}%`}}/></div>
+            </div>
           </div>
-
-          <span className="w-16 text-right text-sm font-semibold text-slate-900 dark:text-slate-100">
-            {usagePercent}%
-          </span>
-
-          <span className="hidden w-44 text-right text-[11px] text-slate-500 dark:text-slate-400 sm:block">
-            {stats?.conexionesActivasTotal ?? 0}/
-            {stats?.conexionesPermitidasTotal ?? 0} conexiones
-          </span>
+          <div className="broadcast-side">
+            <div><p className="text-xs text-[#b5ccd2]">Usuarios en línea</p><div className="mt-1 flex items-baseline gap-2"><span className="text-[32px] font-semibold leading-none">{stats?.onlineUsers??"—"}</span><span className="text-sm text-[#b5ccd2]">de {stats?.totalUsers??"—"}</span></div></div>
+            <div className="broadcast-separator"/>
+            <button type="button" onClick={()=>{setAccountFilter("limit");setQuery("");}} className="block text-left"><p className="text-xs text-[#b5ccd2]">Cuentas al límite</p><div className="mt-1 flex items-center gap-2"><span className="text-[26px] leading-none font-semibold text-[#ffc08e]">{stats?.cuentasAlLimite??"—"}</span><span className="text-xs text-[#ebd0b8]">Ver cuentas <ArrowUpRight className="inline h-3 w-3"/></span></div></button>
+          </div>
+        </section>
+        <Panel title="Conexiones por cuenta" icon={<Tv/>} action={<span className="text-xs text-slate-500">{stats ? `${visibleAccounts.length} cuentas` : "—"}</span>}>
+          <div className="account-toolbar"><div className="account-tabs" aria-label="Filtrar conexiones">{([{id:"all",text:"Todas"},{id:"active",text:"En reproducción"},{id:"limit",text:"Al límite"}] as const).map(tab=><button key={tab.id} type="button" aria-pressed={accountFilter===tab.id} onClick={()=>setAccountFilter(tab.id)} className={accountFilter===tab.id?"selected":""}>{tab.text}</button>)}</div><div className="relative min-w-[160px] flex-1 max-w-[260px]"><Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400"/><input aria-label="Buscar cuentas" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Buscar cuenta o canal" className="tv-search h-9 w-full rounded-lg border pl-9 pr-3 text-sm outline-none"/></div></div>
+          {stats?<ConnectionsTable accounts={visibleAccounts}/>:<Empty>{error ? "No se pudieron cargar las conexiones." : "Cargando conexiones…"}</Empty>}
+        </Panel>
+          <Panel title="Usuarios en línea" icon={<Users/>} action={<span className="text-xs text-slate-500">{stats?.activeUsers??"—"} habilitados · {stats?.suspendedUsers??"—"} suspendidos</span>}>{stats?<Online users={stats.onlineUsersList}/>:<Empty>{error ? "Datos no disponibles." : "Cargando usuarios…"}</Empty>}</Panel>
         </div>
-      </section>
-
-      <section className="grid gap-3 xl:grid-cols-[1.7fr_0.8fr]">
-        <Panel title="Conexiones">
-          <ConnectionsTable accounts={sortedAccounts} />
-        </Panel>
-
-        <div className="grid gap-3">
-          <Panel title="Nodos">
-            <Nodes nodes={sortedNodes} />
-          </Panel>
-
-          <Panel title="Usuarios online">
-            <Online users={stats?.onlineUsersList ?? []} />
-          </Panel>
-        </div>
-      </section>
-
-      <section className="grid gap-3 xl:grid-cols-[1fr_1fr]">
-        <Panel title="Eventos recientes">
-          <RecentEvents logs={stats?.recentLogs ?? []} />
-        </Panel>
-
-        <Panel title="Cuentas al límite / en uso">
-          <AccountsCompact
-            accounts={sortedAccounts.filter(
-              (a) => a.alLimite || a.conexionesActivas > 0
-            )}
-          />
-        </Panel>
-      </section>
-    </div>
-  );
-}
-
-function Kpi({
-  title,
-  value,
-  desc,
-  tone = "neutral",
-}: {
-  title: string;
-  value: ReactNode;
-  desc: string;
-  tone?: "neutral" | "cyan" | "green" | "red" | "amber";
-}) {
-  const valueClass =
-    tone === "cyan"
-      ? "text-cyan-700 dark:text-cyan-200"
-      : tone === "green"
-        ? "text-emerald-700 dark:text-emerald-200"
-        : tone === "red"
-          ? "text-red-700 dark:text-red-200"
-          : tone === "amber"
-            ? "text-amber-700 dark:text-amber-200"
-            : "text-slate-900 dark:text-slate-100";
-
-  const borderClass =
-    tone === "cyan"
-      ? "border-cyan-300/70 dark:border-cyan-500/20"
-      : tone === "green"
-        ? "border-emerald-300/70 dark:border-emerald-500/20"
-        : tone === "red"
-          ? "border-red-300/70 dark:border-red-500/20"
-          : tone === "amber"
-            ? "border-amber-300/70 dark:border-amber-500/20"
-            : "border-slate-300 dark:border-slate-800";
-
-  return (
-    <div
-      className={`rounded-lg border ${borderClass} bg-white px-2 py-2 shadow-sm dark:bg-slate-900/60`}
-    >
-      <div className="text-[10px] font-medium uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
-        {title}
-      </div>
-      <div className={`text-lg font-semibold leading-tight ${valueClass}`}>
-        {value}
-      </div>
-      <div className="text-[10px] leading-tight text-slate-500 dark:text-slate-500">
-        {desc}
+        <section className="tv-panel network-panel network-vertical">
+          <header className="section-heading">
+            <div><h2>Red de distribución</h2><p>{nodeStatusAvailable?`${onlineNodes} de ${nodes.length} nodos operativos`:"Verificando nodos"}</p></div>
+            <Link className="muted-link" href="/configuracion/streaming">Administrar <ArrowUpRight className="h-3.5 w-3.5"/></Link>
+          </header>
+          <div className="network-summary">
+            <span><i className="node-light on"/> <b>{nodeStatusAvailable ? onlineNodes : "—"}</b> online</span>
+            <span><i className="node-light off"/> <b>{nodeStatusAvailable ? offlineNodes : "—"}</b> offline</span>
+            <span><i className="node-light"/> <b>{nodeStatusAvailable ? nodes.length-onlineNodes-offlineNodes : "—"}</b> sin estado</span>
+          </div>
+          {nodeStatusAvailable ? <div className="network-groups">
+            {["origin","edge","otros"].map(kind=>{
+              const group=sortedNodes.filter(n=>kind==="otros"?!["origin","edge"].includes(String(n.tipo).toLowerCase()):String(n.tipo).toLowerCase()===kind);
+              if(!group.length)return null;
+              return <div key={kind} className="node-group">
+                <div className="node-group-title"><span>{kind==="origin"?"Origin":kind==="edge"?"Edge":"Otros nodos"}</span><span>{group.length}</span></div>
+                {group.map(n=>{
+                  const st=String(n.healthStatus||"unknown").toLowerCase();
+                  return <div className="network-node vertical-node" key={n._id}>
+                    <span className="vertical-node-icon"><Server className="h-[18px] w-[18px]"/></span>
+                    <div className="min-w-0 flex-1"><div className="truncate text-[14px] font-semibold">{n.nombre||n.codigo}</div><div className="text-xs text-slate-500 truncate">{n.host||"—"}:{n.puerto??"—"}</div></div>
+                    <span className={`node-status ${st==="online"?"online":st==="offline"?"offline":"unknown"}`}><i className={`node-light ${st==="online"?"on":st==="offline"?"off":""}`}/>{st==="online"?"Online":st==="offline"?"Offline":"Sin estado"}</span>
+                  </div>;
+                })}
+              </div>;
+            })}
+            {!nodes.length&&<Empty>No hay nodos configurados.</Empty>}
+          </div>:<Empty>{nodesError?"Estado no disponible":"Cargando nodos…"}</Empty>}
+        </section>
       </div>
     </div>
   );
 }
-
-function Panel({ title, children }: { title: string; children: ReactNode }) {
+function Panel({ title, icon, action, children }: { title: string; icon: ReactNode; action?: ReactNode; children: ReactNode }) {
   return (
-    <div className="rounded-lg border border-slate-300 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900/60">
-      <div className="border-b border-slate-200 px-3 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-slate-600 dark:border-slate-800 dark:text-slate-300">
-        {title}
+    <div className="tv-panel tv-detail min-w-0">
+      <div className="flex items-center justify-between gap-2 tv-panel-header border-b px-4 py-3">
+        <h2 className="flex min-w-0 items-center gap-2 text-base font-semibold text-slate-800 dark:text-slate-100">
+          <span className="shrink-0 text-[#34798b] [&>svg]:h-4 [&>svg]:w-4">{icon}</span>{title}
+        </h2>
+        {action}
       </div>
-      <div className="p-2">{children}</div>
+      <div className="tv-detail-body">{children}</div>
     </div>
   );
 }
 
 function ConnectionsTable({ accounts }: { accounts: AccountConnection[] }) {
   return (
-    <div className="max-h-[430px] overflow-auto rounded-lg border border-slate-200 dark:border-slate-800/70">
-      <table className="w-full text-[11px]">
-        <thead className="sticky top-0 z-10 bg-slate-100 text-[10px] uppercase tracking-[0.12em] text-slate-600 dark:bg-slate-950 dark:text-slate-400">
+    <div className="tv-table max-h-[305px] overflow-auto">
+      <table className="w-full min-w-[580px] text-[13px]">
+        <thead className="tv-table-head sticky top-0 z-10 bg-slate-100 text-xs font-medium text-slate-600 dark:bg-slate-950 dark:text-slate-400">
           <tr>
             <th className="px-2 py-2 text-left">Cuenta</th>
             <th className="px-2 py-2 text-left">Plan</th>
@@ -379,27 +304,25 @@ function ConnectionsTable({ accounts }: { accounts: AccountConnection[] }) {
           </tr>
         </thead>
 
-        <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60">
+        <tbody className="tv-table-body divide-y divide-slate-200 dark:divide-slate-800/60">
           {accounts.length === 0 ? (
             <tr>
               <td colSpan={5} className="px-2 py-6 text-center text-slate-500">
-                No hay cuentas para mostrar.
+                No hay cuentas que coincidan.
               </td>
             </tr>
           ) : (
             accounts.map((a, i) => (
               <tr
                 key={a._id}
-                className={`align-top hover:bg-slate-100 dark:hover:bg-slate-800/30 ${
+                className={`tv-table-row align-top hover:bg-slate-100 dark:hover:bg-slate-800/30 ${
                   i % 2 ? "bg-slate-50 dark:bg-slate-900/40" : ""
                 }`}
               >
                 <td className="px-2 py-2">
-                  <div className="max-w-[180px] truncate font-medium text-slate-900 dark:text-white">
-                    {a.nombre}
-                  </div>
-                  <div className="max-w-[180px] truncate text-[10px] text-slate-500 dark:text-slate-400">
-                    {a.email}
+                  <div className="flex items-center gap-2">
+                    <span className="account-initials">{a.nombre.split(" ").slice(0,2).map(n=>n[0]).join("")}</span>
+                    <div className="min-w-0"><div className="max-w-[180px] truncate font-medium text-slate-800 dark:text-slate-100">{a.nombre}</div><div className="max-w-[180px] truncate text-[11px] text-slate-600 dark:text-slate-300">{a.email}</div></div>
                   </div>
                 </td>
 
@@ -438,42 +361,21 @@ function ConnectionsTable({ accounts }: { accounts: AccountConnection[] }) {
 
                 <td className="px-2 py-2 text-center">
                   {a.conexionesActivas === 0 ? (
-                    <Badge tone="slate">OFF</Badge>
+                    <Badge tone="slate">Sin conexión</Badge>
                   ) : a.alLimite ? (
-                    <Badge tone="red">LÍMITE</Badge>
+                    <Badge tone="red">Al límite</Badge>
                   ) : (
-                    <Badge tone="green">ON</Badge>
+                    <Badge tone="green">En uso</Badge>
                   )}
                 </td>
 
                 <td className="px-2 py-2">
                   {a.devices?.length === 0 ? (
-                    <span className="text-[10px] text-slate-500 dark:text-slate-400">
+                    <span className="text-[11px] text-slate-600 dark:text-slate-400">
                       Última: {formatDate(a.lastSeen)}
                     </span>
                   ) : (
-                    <div className="space-y-1">
-                      {a.devices.slice(0, 2).map((device) => (
-                        <div
-                          key={device.deviceId}
-                          className="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 dark:border-slate-800/70 dark:bg-slate-950/35"
-                        >
-                          <p className="max-w-[260px] truncate text-[11px] font-medium text-slate-900 dark:text-slate-100">
-                            {device.channelName || "-"}
-                          </p>
-                          <p className="max-w-[260px] truncate text-[10px] text-slate-500 dark:text-slate-400">
-                            {device.ip || "-"} ·{" "}
-                            {device.nodeCode || device.nodeName || "-"} ·{" "}
-                            {formatDate(device.lastSeenAt)}
-                          </p>
-                        </div>
-                      ))}
-                      {a.devices.length > 2 && (
-                        <p className="text-[10px] text-slate-500">
-                          +{a.devices.length - 2} más
-                        </p>
-                      )}
-                    </div>
+                    <DeviceList devices={a.devices} />
                   )}
                 </td>
               </tr>
@@ -485,46 +387,34 @@ function ConnectionsTable({ accounts }: { accounts: AccountConnection[] }) {
   );
 }
 
-function Nodes({ nodes }: { nodes: StreamingNodeDashboard[] }) {
-  if (nodes.length === 0) {
-    return <Empty>No hay nodos cargados.</Empty>;
+function DeviceList({ devices }: { devices: AccountDevice[] }) {
+  const groups = new Map<string, { device: AccountDevice; count: number }>();
+  for (const device of devices) {
+    const key = JSON.stringify([device.channelName, device.ip, device.nodeCode || device.nodeName]);
+    const group = groups.get(key);
+    if (group) group.count++;
+    else groups.set(key, { device, count: 1 });
   }
-
-  return (
-    <div className="max-h-[170px] space-y-1 overflow-auto">
-      {nodes.map((n) => {
-        const status = String(n.healthStatus || "unknown").toLowerCase();
-
-        return (
-          <div
-            key={n._id}
-            className="flex items-center justify-between gap-2 rounded-md border border-slate-200 bg-slate-50 px-2 py-1.5 dark:border-slate-800/70 dark:bg-slate-950/30"
-          >
-            <div className="min-w-0">
-              <div className="truncate text-[11px] font-medium text-slate-900 dark:text-white">
-                {n.codigo}
-              </div>
-              <div className="truncate text-[10px] text-slate-500 dark:text-slate-400">
-                {n.tipo} · {n.host || "-"}:{n.puerto ?? "-"}
-              </div>
-            </div>
-
-            <Badge
-              tone={
-                status === "online"
-                  ? "green"
-                  : status === "offline"
-                    ? "red"
-                    : "slate"
-              }
-            >
-              {status}
-            </Badge>
-          </div>
-        );
-      })}
-    </div>
-  );
+  const rows = [...groups.entries()];
+  function renderRow([key, {device, count}]: typeof rows[number]) {
+    return (
+      <div key={key} className="plain-device">
+        <p className="max-w-[260px] truncate text-[13px] font-medium text-slate-800 dark:text-slate-100">
+          {device.channelName || "—"} {count > 1 && <span className="text-xs text-slate-500">×{count}</span>}
+        </p>
+        <p className="max-w-[260px] truncate text-[11px] text-slate-500 dark:text-slate-400">
+          {device.ip || "—"} · {device.nodeCode || device.nodeName || "—"} · {formatTime(device.lastSeenAt)}
+        </p>
+      </div>
+    );
+  }
+  return <div className="space-y-1">
+    {rows.slice(0, 2).map(renderRow)}
+    {rows.length > 2 && <details className="text-[11px] text-slate-500 dark:text-slate-400">
+      <summary className="cursor-pointer">+{rows.slice(2).reduce((sum, [,group])=>sum+group.count,0)} más</summary>
+      <div className="space-y-1">{rows.slice(2).map(renderRow)}</div>
+    </details>}
+  </div>;
 }
 
 function Online({ users }: { users: OnlineUser[] }) {
@@ -533,81 +423,24 @@ function Online({ users }: { users: OnlineUser[] }) {
   }
 
   return (
-    <div className="max-h-[170px] space-y-1 overflow-auto">
+    <div className="max-h-[170px] overflow-auto">
       {users.map((u) => (
         <div
           key={u._id}
-          className="grid grid-cols-[1fr_auto] items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-2 py-1.5 dark:border-slate-800/70 dark:bg-slate-950/30"
+          className="grid grid-cols-[1fr_auto] items-center gap-2 tv-item rounded-md border border-slate-200 bg-slate-50 px-2 py-1.5 dark:border-slate-800/70 dark:bg-slate-950/35"
         >
           <div className="min-w-0">
-            <div className="truncate text-[11px] font-medium text-slate-900 dark:text-white">
+            <div className="truncate text-xs font-medium text-slate-900 dark:text-white">
               {u.nombre}
             </div>
-            <div className="truncate text-[10px] text-slate-500 dark:text-slate-400">
+            <div className="truncate text-[11px] text-slate-600 dark:text-slate-400">
               {u.email} · {u.localidad || "-"}
             </div>
           </div>
 
-          <span className="text-[10px] text-slate-500 dark:text-slate-500">
+          <span className="text-[11px] text-slate-600 dark:text-slate-400">
             {formatTime(u.lastSeen)}
           </span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function RecentEvents({ logs }: { logs: RecentLog[] }) {
-  if (logs.length === 0) {
-    return <Empty>No hay eventos recientes.</Empty>;
-  }
-
-  return (
-    <div className="max-h-[170px] space-y-1 overflow-auto">
-      {logs.map((log) => (
-        <div
-          key={log._id}
-          className="rounded-md border border-slate-200 bg-slate-50 px-2 py-1.5 dark:border-slate-800/70 dark:bg-slate-950/30"
-        >
-          <p className="truncate text-[11px] text-slate-800 dark:text-slate-200">
-            {log.message}
-          </p>
-          <p className="text-[10px] text-slate-500 dark:text-slate-500">
-            {log.actorName || "Sistema"} · {formatDate(log.createdAt)}
-          </p>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function AccountsCompact({ accounts }: { accounts: AccountConnection[] }) {
-  if (accounts.length === 0) {
-    return <Empty>No hay cuentas en uso.</Empty>;
-  }
-
-  return (
-    <div className="grid max-h-[170px] gap-1 overflow-auto sm:grid-cols-2">
-      {accounts.slice(0, 12).map((a) => (
-        <div
-          key={a._id}
-          className="rounded-md border border-slate-200 bg-slate-50 px-2 py-1.5 dark:border-slate-800/70 dark:bg-slate-950/30"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <p className="truncate text-[11px] font-medium text-slate-900 dark:text-white">
-              {a.nombre}
-            </p>
-            {a.alLimite ? (
-              <Badge tone="red">LIM</Badge>
-            ) : (
-              <Badge tone="green">ON</Badge>
-            )}
-          </div>
-
-          <p className="mt-0.5 truncate text-[10px] text-slate-500 dark:text-slate-400">
-            {a.conexionesActivas}/{a.conexionesPermitidas} ·{" "}
-            {a.devices?.[0]?.channelName || "-"}
-          </p>
         </div>
       ))}
     </div>
@@ -630,7 +463,7 @@ function Badge({
 
   return (
     <span
-      className={`inline-flex rounded-full border px-1.5 py-0.5 text-[9px] font-medium uppercase leading-none ${cls}`}
+      className={`inline-flex rounded-full border px-2 py-1 text-[10px] font-medium uppercase leading-none ${cls}`}
     >
       {children}
     </span>
@@ -639,7 +472,7 @@ function Badge({
 
 function Empty({ children }: { children: ReactNode }) {
   return (
-    <div className="rounded-md border border-slate-200 bg-slate-50 px-2 py-3 text-center text-[11px] text-slate-500 dark:border-slate-800/70 dark:bg-slate-950/30 dark:text-slate-400">
+    <div className="tv-item rounded-md border border-slate-200 bg-slate-50 px-2 py-3 text-center text-xs text-slate-500 dark:border-slate-800/70 dark:bg-slate-950/35 dark:text-slate-400">
       {children}
     </div>
   );

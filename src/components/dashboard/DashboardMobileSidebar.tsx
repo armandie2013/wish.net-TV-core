@@ -335,7 +335,7 @@ export default function DashboardMobileSidebar({ appName }: { appName: string })
             aria-label="Cerrar menú lateral"
           />
 
-          <aside className="absolute left-0 top-0 flex h-dvh w-[260px] min-h-0 flex-col border-r border-slate-300 bg-slate-100 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+          <aside className="dark absolute left-0 top-0 flex h-dvh w-[260px] min-h-0 flex-col border-r border-slate-300 bg-white shadow-2xl dark:border-slate-800 dark:bg-[#183845]">
             <div className="flex h-10 shrink-0 items-center justify-end border-b border-slate-300 px-2 dark:border-slate-800">
               <button
                 type="button"

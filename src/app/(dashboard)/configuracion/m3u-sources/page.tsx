@@ -1,3 +1,4 @@
+import { Pencil, Pause, Play, Download } from "lucide-react";
 import { requireAdminPageAccess } from "@/lib/auth-guards";
 import { getAllM3uSources } from "@/services/m3u-source.service";
 import {
@@ -8,6 +9,7 @@ import {
   DashboardFooterNote,
   DashboardHeader,
   DashboardPanel,
+  DashboardListCard,
   DashboardSection,
   EmptyTableRow,
   KpiCard,
@@ -123,7 +125,7 @@ export default async function M3uSourcesPage({
         />
 
         {(error || success) && (
-          <div className="space-y-2 px-3 pt-3">
+          <div className="shrink-0 space-y-2">
             {error && <AlertBox tone="red">{error}</AlertBox>}
 
             {success === "source-created" && (
@@ -149,7 +151,7 @@ export default async function M3uSourcesPage({
           </div>
         )}
 
-        <div className="grid grid-cols-2 gap-2 px-3 py-3 md:grid-cols-3 xl:grid-cols-5">
+        <div className="grid grid-cols-2 shrink-0 gap-4 md:grid-cols-3 xl:grid-cols-5">
           <KpiCard title="Total" value={totalSources} desc="Fuentes cargadas" />
 
           <KpiCard
@@ -163,26 +165,26 @@ export default async function M3uSourcesPage({
             title="Suspend."
             value={suspendedSources}
             desc="Bloqueadas"
-            tone={suspendedSources > 0 ? "red" : "green"}
+            tone={suspendedSources > 0 ? "red" : "neutral"}
           />
 
           <KpiCard
             title="Auto"
             value={autoSources}
             desc="Importación auto"
-            tone="cyan"
+            tone="neutral"
           />
 
           <KpiCard
             title="Importadas"
             value={importedSources}
             desc="Con historial"
-            tone={importedSources > 0 ? "cyan" : "amber"}
+            tone={importedSources > 0 ? "neutral" : "amber"}
           />
         </div>
 
-        <div className="px-3 pb-3">
-          <TableShell minWidth="min-w-[1040px]">
+        <DashboardListCard title="Fuentes M3U registradas" kind="sources">
+          <TableShell minWidth="min-w-[1120px]">
             <TableHead>
               <tr>
                 <th className="w-[300px] px-3 py-2 text-left font-medium">
@@ -209,7 +211,7 @@ export default async function M3uSourcesPage({
                   Estado
                 </th>
 
-                <th className="w-[220px] px-3 py-2 text-center font-medium">
+                <th className="w-[270px] px-3 py-2 text-center font-medium">
                   Acciones
                 </th>
               </tr>
@@ -276,26 +278,27 @@ export default async function M3uSourcesPage({
                       </td>
 
                       <td className="px-3 py-3">
-                        <div className="flex items-center justify-center gap-1">
+                        <div className="tv-list-row-actions flex items-center justify-center gap-1">
                           <form
                             action={`/api/configuracion/m3u-sources/${source._id}/import`}
                             method="POST"
                           >
-                            <ActionButton tone="cyan">Import.</ActionButton>
+                            <ActionButton tone="cyan"><Download aria-hidden="true" /> Importar</ActionButton>
                           </form>
 
                           <ActionLink
                             href={`/configuracion/m3u-sources/${source._id}/edit`}
                           >
-                            Editar
+                            <Pencil aria-hidden="true" /> Editar
                           </ActionLink>
 
                           <form
                             action={`/api/configuracion/m3u-sources/${source._id}/toggle-status`}
                             method="POST"
                           >
-                            <ActionButton tone={isActive ? "red" : "green"}>
-                              {isActive ? "Susp." : "Activar"}
+                            <ActionButton tone={isActive ? "amber" : "green"}>
+                              {isActive ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+                              {isActive ? "Suspender" : "Activar"}
                             </ActionButton>
                           </form>
                         </div>
@@ -312,7 +315,7 @@ export default async function M3uSourcesPage({
             importar, los canales nuevos se crean, los existentes se actualizan
             y los removidos de la lista quedan suspendidos.
           </DashboardFooterNote>
-        </div>
+        </DashboardListCard>
       </DashboardPanel>
     </DashboardSection>
   );

@@ -69,7 +69,7 @@ export default async function EditStreamingNodePage({
         />
 
         {(error || success) && (
-          <div className="space-y-2 px-3 pt-3">
+          <div className="shrink-0 space-y-2">
             {error ? <AlertBox tone="red">{error}</AlertBox> : null}
 
             {success === "node-updated" ? (
@@ -81,11 +81,11 @@ export default async function EditStreamingNodePage({
         <form
           action={`/api/configuracion/streaming/${node._id}`}
           method="POST"
-          className="space-y-3 p-3"
+          className="shrink-0 space-y-4"
         >
           <FormGrid>
             <FormCard title="Datos del nodo">
-              <div className="grid gap-3 md:grid-cols-2">
+              <div className="grid gap-4 md:grid-cols-2">
                 <FormField
                   label="Nombre"
                   name="nombre"
@@ -157,7 +157,7 @@ export default async function EditStreamingNodePage({
           </FormGrid>
 
           <FormCard title="Health check">
-            <div className="grid gap-3 md:grid-cols-3">
+            <div className="grid gap-4 md:grid-cols-3">
               <FormField
                 label="Path"
                 name="healthCheckPath"

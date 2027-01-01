@@ -1,3 +1,4 @@
+import { Pencil, Pause, Play, Activity } from "lucide-react";
 import { requireAdminPageAccess } from "@/lib/auth-guards";
 import { getAllStreamingNodes } from "@/services/streaming.service";
 import {
@@ -8,6 +9,7 @@ import {
   DashboardFooterNote,
   DashboardHeader,
   DashboardPanel,
+  DashboardListCard,
   DashboardSection,
   EmptyTableRow,
   KpiCard,
@@ -149,7 +151,7 @@ export default async function StreamingNodesPage({
         />
 
         {(success || error) && (
-          <div className="space-y-2 px-3 pt-3">
+          <div className="shrink-0 space-y-2">
             {success === "node-created" && (
               <AlertBox>Nodo creado correctamente.</AlertBox>
             )}
@@ -170,21 +172,21 @@ export default async function StreamingNodesPage({
           </div>
         )}
 
-        <div className="grid grid-cols-2 gap-2 px-3 py-3 md:grid-cols-3 xl:grid-cols-6">
+        <div className="grid grid-cols-2 shrink-0 gap-4 md:grid-cols-3 xl:grid-cols-6">
           <KpiCard title="Total" value={totalNodes} desc="Nodos cargados" />
 
           <KpiCard
             title="Origins"
             value={origins}
             desc="Cabeceras"
-            tone="cyan"
+            tone="neutral"
           />
 
           <KpiCard
             title="Edges"
             value={edges}
             desc="Localidades"
-            tone="cyan"
+            tone="neutral"
           />
 
           <KpiCard title="Online" value={online} desc="Health OK" tone="green" />
@@ -193,19 +195,19 @@ export default async function StreamingNodesPage({
             title="Offline"
             value={offline}
             desc="Sin respuesta"
-            tone={offline > 0 ? "red" : "green"}
+            tone={offline > 0 ? "red" : "neutral"}
           />
 
           <KpiCard
             title="Inactivos"
             value={inactive}
             desc="Suspendidos"
-            tone={inactive > 0 ? "amber" : "green"}
+            tone={inactive > 0 ? "amber" : "neutral"}
           />
         </div>
 
-        <div className="px-3 pb-3">
-          <TableShell minWidth="min-w-[1120px]">
+        <DashboardListCard title="Nodos registrados" kind="streaming">
+          <TableShell minWidth="min-w-[1200px]">
             <TableHead>
               <tr>
                 <th className="w-[250px] px-3 py-2 text-left font-medium">
@@ -232,7 +234,7 @@ export default async function StreamingNodesPage({
                   Estado
                 </th>
 
-                <th className="w-[218px] px-3 py-2 text-center font-medium">
+                <th className="w-[270px] px-3 py-2 text-center font-medium">
                   Acciones
                 </th>
               </tr>
@@ -346,26 +348,27 @@ export default async function StreamingNodesPage({
                       </td>
 
                       <td className="px-3 py-3">
-                        <div className="flex items-center justify-center gap-1">
+                        <div className="tv-list-row-actions flex items-center justify-center gap-1">
                           <ActionLink
                             href={`/configuracion/streaming/${node._id}/edit`}
                           >
-                            Editar
+                            <Pencil aria-hidden="true" /> Editar
                           </ActionLink>
 
                           <form
                             action={`/api/configuracion/streaming/${node._id}/refresh-health`}
                             method="POST"
                           >
-                            <ActionButton tone="cyan">Health</ActionButton>
+                            <ActionButton tone="cyan"><Activity aria-hidden="true" /> Health</ActionButton>
                           </form>
 
                           <form
                             action={`/api/configuracion/streaming/${node._id}/toggle-status`}
                             method="POST"
                           >
-                            <ActionButton tone={isActive ? "red" : "green"}>
-                              {isActive ? "Susp." : "Activar"}
+                            <ActionButton tone={isActive ? "amber" : "green"}>
+                              {isActive ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+                              {isActive ? "Suspender" : "Activar"}
                             </ActionButton>
                           </form>
                         </div>
@@ -381,7 +384,7 @@ export default async function StreamingNodesPage({
             El worker puede verificar automáticamente el endpoint health de cada
             nodo. Los nodos suspendidos se consideran fuera de servicio.
           </DashboardFooterNote>
-        </div>
+        </DashboardListCard>
       </DashboardPanel>
     </DashboardSection>
   );

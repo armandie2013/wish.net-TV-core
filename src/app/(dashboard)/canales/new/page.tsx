@@ -37,15 +37,15 @@ export default async function NewChannelPage({
         />
 
         {error ? (
-          <div className="px-3 pt-3">
+          <div className="shrink-0">
             <AlertBox tone="red">{error}</AlertBox>
           </div>
         ) : null}
 
-        <form action="/api/canales" method="POST" className="space-y-3 p-3">
+        <form action="/api/canales" method="POST" className="shrink-0 space-y-4">
           <FormGrid>
             <FormCard title="Datos del canal">
-              <div className="grid gap-3 md:grid-cols-2">
+              <div className="grid gap-4 md:grid-cols-2">
                 <FormField
                   label="Nombre"
                   name="nombre"
@@ -82,7 +82,7 @@ export default async function NewChannelPage({
             </FormCard>
 
             <FormCard title="Origen y descripción">
-              <div className="grid gap-3">
+              <div className="grid gap-4">
                 <FormField
                   label="URL origen"
                   name="urlOrigen"

@@ -1,0 +1,90 @@
+/* Only the Users listing receives this layout; no other module uses these selectors. */
+.tv-users-list .tv-users-table-card {
+  border-color: var(--tv-border);
+  background: var(--tv-surface);
+  box-shadow: var(--tv-panel-shadow);
+}
+.tv-page-theme .tv-users-list .tv-table-heading {
+  background: #dbe6e9;
+  color: #36515d;
+}
+:root.dark .tv-page-theme .tv-users-list .tv-table-heading {
+  background: #304b57;
+  color: #d2e3e9;
+}
+.tv-users-list .tv-users-action {
+  width: auto;
+  min-width: 60px;
+  padding-inline: 9px;
+  white-space: nowrap;
+}
+.tv-users-list .tv-users-edit {
+  background: #dcecef;
+  border-color: #b4d4db;
+  color: #215465;
+}
+.tv-users-list .tv-users-edit:hover { background: #c9e2e7; }
+.tv-users-list .tv-users-reset:not(:disabled) {
+  background: #e0e7ed;
+  border-color: #c6d4de;
+  color: #304b60;
+}
+.tv-users-list .tv-users-reset:not(:disabled):hover { background: #d2dfe7; }
+:root.dark .tv-users-list .tv-users-edit {
+  background: #244b59;
+  border-color: #477786;
+  color: #d0e8ed;
+}
+:root.dark .tv-users-list .tv-users-edit:hover { background: #355d69; }
+:root.dark .tv-users-list .tv-users-reset:not(:disabled) {
+  background: #2a4050;
+  border-color: #42606a;
+  color: #d2e3e9;
+}
+:root.dark .tv-users-list .tv-users-reset:not(:disabled):hover { background: #365361; }
+
+
+/* V5.0 preview – only /users. A neutral KPI row and an emphasized listing. */
+.tv-page-theme .tv-users-list .tv-users-table-card {
+  border-color: #cbd9df;
+  box-shadow: 0 3px 6px #1b43500b, 0 8px 18px #1b43500c;
+}
+.tv-users-list svg.lucide { stroke-width: 1.75; }
+.tv-page-theme .tv-users-list .tv-kpi {
+  background: #f9fbfc;
+  border: 1px solid #cbd9df;
+  border-radius: 16px;
+  padding-inline: 16px;
+  box-shadow: 0 3px 6px #1b43500b, 0 8px 18px #1b43500c;
+}
+.tv-page-theme .tv-users-list .tv-kpi[data-tone="green"] { border-color: #91c7b3; }
+.tv-page-theme .tv-users-list .tv-kpi[data-tone="red"] { border-color: #d6a4a0; }
+.tv-page-theme .tv-users-list .tv-users-card-heading {
+  background: #d2e1e6;
+  color: #254551;
+  border-bottom: 1px solid #c8d8de;
+  padding: 12px 16px;
+  min-height: 48px;
+}
+.tv-users-list .tv-users-card-content { padding: 12px 16px 16px; }
+.tv-users-list .tv-users-card-content > div { border-radius: 8px; border-color: #cbd9df; }
+.tv-page-theme .tv-users-list .tv-table-heading { background: #dbe6e9; color: #36515d; }
+.tv-users-list .tv-table-heading th { font-weight: 600; }
+.tv-users-list .tv-users-row-actions { gap: 4px; }
+.tv-users-list .tv-users-action {
+  display: inline-flex;
+  width: 78px;
+  min-width: 78px;
+  gap: 4px;
+  padding-inline: 4px;
+  border-radius: 6px;
+}
+.tv-users-list .tv-users-action svg { width: 12px; height: 12px; flex: 0 0 12px; }
+.tv-users-list .tv-users-action:disabled { opacity: .75; color: #83919a; background: #edf2f4; border-color: #e0e7eb; }
+:root.dark .tv-page-theme .tv-users-list :is(.tv-users-table-card, .tv-kpi) { background: var(--tv-surface); border-color: var(--tv-border); box-shadow: var(--tv-panel-shadow); }
+:root.dark .tv-page-theme .tv-users-list .tv-kpi[data-tone="green"] { border-color: #488b70; }
+:root.dark .tv-page-theme .tv-users-list .tv-kpi[data-tone="red"] { border-color: #a8605a; }
+:root.dark .tv-page-theme .tv-users-list .tv-users-card-heading { background: #304b57; color: #e2eff2; border-color: #36505d; }
+:root.dark .tv-users-list .tv-users-card-content > div { border-color: var(--tv-border); }
+:root.dark .tv-page-theme .tv-users-list .tv-table-heading { background: #304b57; color: #d2e3e9; }
+:root.dark .tv-users-list .tv-users-action:disabled { color: #879ca6; background: #263b45; border-color: #304651; }

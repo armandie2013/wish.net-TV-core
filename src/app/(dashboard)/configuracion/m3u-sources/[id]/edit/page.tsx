@@ -64,7 +64,7 @@ export default async function EditM3uSourcePage({
         />
 
         {(error || success) && (
-          <div className="space-y-2 px-3 pt-3">
+          <div className="shrink-0 space-y-2">
             {error ? <AlertBox tone="red">{error}</AlertBox> : null}
 
             {success === "source-updated" ? (
@@ -76,11 +76,11 @@ export default async function EditM3uSourcePage({
         <form
           action={`/api/configuracion/m3u-sources/${source._id}`}
           method="POST"
-          className="space-y-3 p-3"
+          className="shrink-0 space-y-4"
         >
           <FormGrid>
             <FormCard title="Datos de la fuente">
-              <div className="grid gap-3 md:grid-cols-2">
+              <div className="grid gap-4 md:grid-cols-2">
                 <FormField
                   label="Nombre"
                   name="nombre"
@@ -131,7 +131,7 @@ export default async function EditM3uSourcePage({
             </FormCard>
 
             <FormCard title="Importación">
-              <div className="grid gap-3 md:grid-cols-2">
+              <div className="grid gap-4 md:grid-cols-2">
                 <FormField
                   label="Prioridad"
                   name="prioridad"
